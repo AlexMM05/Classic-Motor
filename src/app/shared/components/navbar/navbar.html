@@ -1,0 +1,35 @@
+<nav class="navbar" aria-label="Navegación principal">
+  <button
+    type="button"
+    class="navbar__toggle"
+    [attr.aria-expanded]="isMenuOpen()"
+    aria-controls="primary-navigation-list"
+    [attr.aria-label]="isMenuOpen() ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'"
+    (click)="toggleMenu()"
+  >
+    <span class="navbar__toggle-line" aria-hidden="true"></span>
+    <span class="navbar__toggle-line" aria-hidden="true"></span>
+    <span class="navbar__toggle-line" aria-hidden="true"></span>
+  </button>
+
+  <ul
+    id="primary-navigation-list"
+    class="navbar__list"
+    [class.navbar__list--open]="isMenuOpen()"
+  >
+    @for (item of navItems; track item.path) {
+      <li class="navbar__item">
+        <a
+          class="navbar__link"
+          [class.navbar__link--cta]="item.isCta"
+          [routerLink]="item.path"
+          routerLinkActive="navbar__link--active"
+          [routerLinkActiveOptions]="{ exact: !!item.exact }"
+          (click)="closeMenu()"
+        >
+          {{ item.label }}
+        </a>
+      </li>
+    }
+  </ul>
+</nav>

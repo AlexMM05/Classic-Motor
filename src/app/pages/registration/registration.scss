@@ -1,0 +1,248 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.registration-section {
+  padding-block: $space-8 $space-12;
+  background-color: $color-cream;
+}
+
+.registration-section__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-7;
+  align-items: start;
+
+  @include respond-to(desktop) {
+    grid-template-columns: 1fr 2fr;
+    gap: $space-8;
+  }
+}
+
+.registration-sidebar__card {
+  @include card-surface;
+  padding: $space-6;
+  border-top: 3px solid $color-leather;
+}
+
+.registration-sidebar__title {
+  font-size: $font-size-xl;
+  margin-block: $space-3 $space-4;
+}
+
+.registration-sidebar__list {
+  display: grid;
+  gap: $space-3;
+  font-size: $font-size-sm;
+  color: $color-charcoal-muted;
+  margin-bottom: $space-5;
+
+  li {
+    padding-left: $space-4;
+    border-left: 2px solid $color-british-green;
+  }
+}
+
+.registration-sidebar__note {
+  padding: $space-4;
+  background-color: $color-cream;
+  border: $border-thin;
+}
+
+.registration-sidebar__note-title {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $color-burgundy;
+  margin-bottom: $space-1;
+}
+
+.registration-sidebar__note-text {
+  font-size: $font-size-xs;
+  color: $color-charcoal-muted;
+}
+
+.registration-form {
+  @include card-surface;
+  padding: $space-6;
+  border-top: 3px solid $color-british-green;
+
+  @include respond-to(tablet) {
+    padding: $space-8;
+  }
+}
+
+.registration-form__fieldset {
+  border: 0;
+  margin: 0 0 $space-6;
+  padding: 0 0 $space-6;
+  border-bottom: $border-thin;
+
+  &:last-of-type {
+    margin-bottom: $space-5;
+  }
+}
+
+.registration-form__legend {
+  font-family: $font-serif;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $color-dark-green;
+  margin-bottom: $space-5;
+}
+
+.registration-form__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-4;
+  margin-bottom: $space-4;
+
+  @include respond-to(tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  &--three {
+    @include respond-to(tablet) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.form-field__label {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $color-dark-green;
+}
+
+.form-field__req {
+  color: $color-burgundy;
+}
+
+.form-field__control {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  background-color: $color-warm-white;
+  border: 1px solid $color-surface-border;
+  border-radius: $radius-xs;
+  font-size: $font-size-base;
+  color: $color-charcoal;
+  transition: border-color $transition-fast, background-color $transition-fast;
+
+  &:focus {
+    outline: none;
+    border-color: $color-british-green;
+    background-color: $color-surface-elevated;
+  }
+}
+
+.form-field--error .form-field__control {
+  border-color: $color-error;
+  background-color: $color-error-bg;
+}
+
+.form-field--valid .form-field__control {
+  border-color: $color-success;
+}
+
+.form-field__error {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  color: $color-error;
+}
+
+.registration-form__actions {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+
+  @include respond-to(tablet) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.registration-form__required-note {
+  font-size: $font-size-xs;
+  color: $color-charcoal-muted;
+}
+
+// Tarjeta de confirmación
+.registration-confirmation {
+  @include card-surface;
+  padding: $space-6;
+  border-top: 4px solid $color-success;
+
+  @include respond-to(tablet) {
+    padding: $space-8;
+  }
+}
+
+.registration-confirmation__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: $space-3;
+  margin-bottom: $space-4;
+}
+
+.registration-confirmation__ref {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $color-british-green;
+}
+
+.registration-confirmation__title {
+  font-size: $font-size-2xl;
+  margin-bottom: $space-3;
+}
+
+.registration-confirmation__lead {
+  color: $color-charcoal-muted;
+  margin-bottom: $space-6;
+}
+
+.registration-confirmation__summary {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-4;
+  margin: 0 0 $space-6;
+  padding: $space-5;
+  background-color: $color-cream;
+  border: $border-thin;
+
+  @include respond-to(tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  dt {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: $color-burgundy;
+  }
+
+  dd {
+    margin: 2px 0 0;
+    font-weight: $font-weight-semibold;
+    color: $color-dark-green;
+  }
+}
+
+.registration-confirmation__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+}

@@ -1,1 +1,91 @@
-/* You can add global styles to this file, and also import other style files */
+// ==========================================================================
+// HOJA DE ESTILOS GLOBAL — CLASSIC MOTOR
+// ==========================================================================
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'utilities';
+
+// Reset moderno ligero y predecible
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: $font-sans;
+  font-size: $font-size-base;
+  line-height: $line-height-base;
+  color: $color-charcoal;
+  background-color: $color-warm-white;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-family: $font-serif;
+  color: $color-dark-green;
+  font-weight: $font-weight-semibold;
+}
+
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+// Indicador de foco accesible consistente en toda la aplicación
+:focus-visible {
+  @include focus-ring;
+}
+
+// Respeto a usuarios con preferencia de movimiento reducido
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

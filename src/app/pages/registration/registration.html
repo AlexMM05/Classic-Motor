@@ -1,0 +1,373 @@
+<section class="page-banner">
+  <div class="container">
+    <span class="page-banner__kicker">Secretaría de carrera · Edición 2026</span>
+    <h1 class="page-banner__title">Solicitud de Inscripción</h1>
+    <p class="page-banner__lead">
+      Reserve su plaza para el I Rally &amp; Concentración Histórica Classic Motor. Admitidos
+      automóviles históricos y clásicos populares fabricados hasta 1985.
+    </p>
+  </div>
+</section>
+
+<section class="registration-section" aria-label="Formulario de inscripción">
+  <div class="container registration-section__grid">
+    <aside class="registration-sidebar" aria-label="Condiciones de participación">
+      <div class="registration-sidebar__card">
+        <span class="rally-badge rally-badge--dark">Normativa básica</span>
+        <h2 class="registration-sidebar__title">Requisitos del participante</h2>
+        <ul class="registration-sidebar__list">
+          <li>Vehículo fabricado entre 1920 y 1985 con documentación e ITV en vigor.</li>
+          <li>Seguro obligatorio de circulación vigente durante la jornada del rally.</li>
+          <li>Dorsal esmaltado, libro de ruta y comida de encuentro en Sant Feliu de Guíxols incluidos.</li>
+          <li>Cupo limitado a 45 equipos por estricto orden de verificación.</li>
+        </ul>
+
+        <div class="registration-sidebar__note">
+          <p class="registration-sidebar__note-title">Atención al participante</p>
+          <p class="registration-sidebar__note-text">
+            Esta solicitud genera un resguardo simulado en el navegador sin envío a servidor externo.
+          </p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="registration-main">
+      @if (submittedSummary(); as summary) {
+        <article class="registration-confirmation" aria-live="polite">
+          <div class="registration-confirmation__header">
+            <span class="rally-badge rally-badge--burgundy">Preinscripción registrada</span>
+            <span class="registration-confirmation__ref">Ref. {{ summary.referenceCode }}</span>
+          </div>
+
+          <h2 class="registration-confirmation__title">
+            Solicitud recibida para {{ summary.marca }} {{ summary.modelo }} ({{ summary.anio }})
+          </h2>
+          <p class="registration-confirmation__lead">
+            Gracias, <strong>{{ summary.nombre }} {{ summary.apellidos }}</strong>. Hemos registrado
+            correctamente los datos de su equipo. La secretaría del rally revisará la ficha de época
+            y enviará la confirmación de dorsal a <strong>{{ summary.email }}</strong>.
+          </p>
+
+          <dl class="registration-confirmation__summary">
+            <div>
+              <dt>Participante</dt>
+              <dd>{{ summary.nombre }} {{ summary.apellidos }}</dd>
+            </div>
+            <div>
+              <dt>Teléfono</dt>
+              <dd>{{ summary.telefono }}</dd>
+            </div>
+            <div>
+              <dt>Vehículo</dt>
+              <dd>{{ summary.marca }} {{ summary.modelo }} ({{ summary.anio }})</dd>
+            </div>
+            <div>
+              <dt>Matrícula</dt>
+              <dd>{{ summary.matricula }}</dd>
+            </div>
+            <div>
+              <dt>Categoría</dt>
+              <dd>{{ summary.categoria }}</dd>
+            </div>
+            @if (summary.potencia) {
+              <div>
+                <dt>Potencia declarada</dt>
+                <dd>{{ summary.potencia }}</dd>
+              </div>
+            }
+          </dl>
+
+          <div class="registration-confirmation__actions">
+            <app-button variant="primary" (click)="resetForm()">
+              Realizar otra inscripción
+            </app-button>
+            <app-button variant="outline" routerLink="/vehiculos">
+              Ver vehículos inscritos
+            </app-button>
+          </div>
+        </article>
+      } @else {
+        <form
+          class="registration-form"
+          [formGroup]="form"
+          (ngSubmit)="onSubmit()"
+          novalidate
+        >
+          <fieldset class="registration-form__fieldset">
+            <legend class="registration-form__legend">1. Datos del participante</legend>
+
+            <div class="registration-form__row">
+              <div
+                class="form-field"
+                [class.form-field--error]="hasError('nombre')"
+                [class.form-field--valid]="isValid('nombre')"
+              >
+                <label class="form-field__label" for="reg-nombre">
+                  Nombre <span class="form-field__req" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="reg-nombre"
+                  type="text"
+                  class="form-field__control"
+                  formControlName="nombre"
+                  autocomplete="given-name"
+                  [attr.aria-invalid]="hasError('nombre')"
+                  [attr.aria-describedby]="hasError('nombre') ? 'err-nombre' : null"
+                />
+                @if (hasError('nombre')) {
+                  <p id="err-nombre" class="form-field__error" role="alert">
+                    {{ getErrorMessage('nombre') }}
+                  </p>
+                }
+              </div>
+
+              <div
+                class="form-field"
+                [class.form-field--error]="hasError('apellidos')"
+                [class.form-field--valid]="isValid('apellidos')"
+              >
+                <label class="form-field__label" for="reg-apellidos">
+                  Apellidos <span class="form-field__req" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="reg-apellidos"
+                  type="text"
+                  class="form-field__control"
+                  formControlName="apellidos"
+                  autocomplete="family-name"
+                  [attr.aria-invalid]="hasError('apellidos')"
+                  [attr.aria-describedby]="hasError('apellidos') ? 'err-apellidos' : null"
+                />
+                @if (hasError('apellidos')) {
+                  <p id="err-apellidos" class="form-field__error" role="alert">
+                    {{ getErrorMessage('apellidos') }}
+                  </p>
+                }
+              </div>
+            </div>
+
+            <div class="registration-form__row">
+              <div
+                class="form-field"
+                [class.form-field--error]="hasError('email')"
+                [class.form-field--valid]="isValid('email')"
+              >
+                <label class="form-field__label" for="reg-email">
+                  Correo electrónico <span class="form-field__req" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="reg-email"
+                  type="email"
+                  class="form-field__control"
+                  formControlName="email"
+                  placeholder="piloto@ejemplo.es"
+                  autocomplete="email"
+                  [attr.aria-invalid]="hasError('email')"
+                  [attr.aria-describedby]="hasError('email') ? 'err-email' : null"
+                />
+                @if (hasError('email')) {
+                  <p id="err-email" class="form-field__error" role="alert">
+                    {{ getErrorMessage('email') }}
+                  </p>
+                }
+              </div>
+
+              <div
+                class="form-field"
+                [class.form-field--error]="hasError('telefono')"
+                [class.form-field--valid]="isValid('telefono')"
+              >
+                <label class="form-field__label" for="reg-telefono">
+                  Teléfono de contacto <span class="form-field__req" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="reg-telefono"
+                  type="tel"
+                  class="form-field__control"
+                  formControlName="telefono"
+                  placeholder="600 123 456"
+                  autocomplete="tel"
+                  [attr.aria-invalid]="hasError('telefono')"
+                  [attr.aria-describedby]="hasError('telefono') ? 'err-telefono' : null"
+                />
+                @if (hasError('telefono')) {
+                  <p id="err-telefono" class="form-field__error" role="alert">
+                    {{ getErrorMessage('telefono') }}
+                  </p>
+                }
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="registration-form__fieldset">
+            <legend class="registration-form__legend">2. Datos del vehículo histórico</legend>
+
+            <div class="registration-form__row">
+              <div
+                class="form-field"
+                [class.form-field--error]="hasError('marca')"
+                [class.form-field--valid]="isValid('marca')"
+              >
+                <label class="form-field__label" for="reg-marca">
+                  Marca <span class="form-field__req" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="reg-marca"
+                  type="text"
+                  class="form-field__control"
+                  formControlName="marca"
+                  placeholder="Ej. Jaguar, Porsche, SEAT..."
+                  [attr.aria-invalid]="hasError('marca')"
+                  [attr.aria-describedby]="hasError('marca') ? 'err-marca' : null"
+                />
+                @if (hasError('marca')) {
+                  <p id="err-marca" class="form-field__error" role="alert">
+                    {{ getErrorMessage('marca') }}
+                  </p>
+                }
+              </div>
+
+              <div
+                class="form-field"
+                [class.form-field--error]="hasError('modelo')"
+                [class.form-field--valid]="isValid('modelo')"
+              >
+                <label class="form-field__label" for="reg-modelo">
+                  Modelo <span class="form-field__req" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="reg-modelo"
+                  type="text"
+                  class="form-field__control"
+                  formControlName="modelo"
+                  placeholder="Ej. E-Type Series 1"
+                  [attr.aria-invalid]="hasError('modelo')"
+                  [attr.aria-describedby]="hasError('modelo') ? 'err-modelo' : null"
+                />
+                @if (hasError('modelo')) {
+                  <p id="err-modelo" class="form-field__error" role="alert">
+                    {{ getErrorMessage('modelo') }}
+                  </p>
+                }
+              </div>
+            </div>
+
+            <div class="registration-form__row registration-form__row--three">
+              <div
+                class="form-field"
+                [class.form-field--error]="hasError('anio')"
+                [class.form-field--valid]="isValid('anio')"
+              >
+                <label class="form-field__label" for="reg-anio">
+                  Año (1920–1985) <span class="form-field__req" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="reg-anio"
+                  type="number"
+                  inputmode="numeric"
+                  class="form-field__control"
+                  formControlName="anio"
+                  min="1920"
+                  max="1985"
+                  placeholder="1964"
+                  [attr.aria-invalid]="hasError('anio')"
+                  [attr.aria-describedby]="hasError('anio') ? 'err-anio' : null"
+                />
+                @if (hasError('anio')) {
+                  <p id="err-anio" class="form-field__error" role="alert">
+                    {{ getErrorMessage('anio') }}
+                  </p>
+                }
+              </div>
+
+              <div
+                class="form-field"
+                [class.form-field--error]="hasError('matricula')"
+                [class.form-field--valid]="isValid('matricula')"
+              >
+                <label class="form-field__label" for="reg-matricula">
+                  Matrícula <span class="form-field__req" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="reg-matricula"
+                  type="text"
+                  class="form-field__control"
+                  formControlName="matricula"
+                  placeholder="H-1964-BB"
+                  [attr.aria-invalid]="hasError('matricula')"
+                  [attr.aria-describedby]="hasError('matricula') ? 'err-matricula' : null"
+                />
+                @if (hasError('matricula')) {
+                  <p id="err-matricula" class="form-field__error" role="alert">
+                    {{ getErrorMessage('matricula') }}
+                  </p>
+                }
+              </div>
+
+              <div
+                class="form-field"
+                [class.form-field--error]="hasError('potencia')"
+                [class.form-field--valid]="isValid('potencia')"
+              >
+                <label class="form-field__label" for="reg-potencia">
+                  Potencia (CV, opcional)
+                </label>
+                <input
+                  id="reg-potencia"
+                  type="number"
+                  inputmode="numeric"
+                  class="form-field__control"
+                  formControlName="potencia"
+                  placeholder="185"
+                  [attr.aria-invalid]="hasError('potencia')"
+                  [attr.aria-describedby]="hasError('potencia') ? 'err-potencia' : null"
+                />
+                @if (hasError('potencia')) {
+                  <p id="err-potencia" class="form-field__error" role="alert">
+                    {{ getErrorMessage('potencia') }}
+                  </p>
+                }
+              </div>
+            </div>
+
+            <div
+              class="form-field"
+              [class.form-field--error]="hasError('categoria')"
+              [class.form-field--valid]="isValid('categoria')"
+            >
+              <label class="form-field__label" for="reg-categoria">
+                Categoría de participación <span class="form-field__req" aria-hidden="true">*</span>
+              </label>
+              <select
+                id="reg-categoria"
+                class="form-field__control"
+                formControlName="categoria"
+                [attr.aria-invalid]="hasError('categoria')"
+                [attr.aria-describedby]="hasError('categoria') ? 'err-categoria' : null"
+              >
+                <option value="">Seleccione una categoría...</option>
+                @for (cat of categories; track cat) {
+                  <option [value]="cat">{{ cat }}</option>
+                }
+              </select>
+              @if (hasError('categoria')) {
+                <p id="err-categoria" class="form-field__error" role="alert">
+                  {{ getErrorMessage('categoria') }}
+                </p>
+              }
+            </div>
+          </fieldset>
+
+          <div class="registration-form__actions">
+            <p class="registration-form__required-note">
+              Los campos marcados con <span class="form-field__req">*</span> son obligatorios.
+            </p>
+            <app-button type="submit" variant="burgundy" size="lg">
+              Enviar solicitud de inscripción
+            </app-button>
+          </div>
+        </form>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,228 @@
+<section class="page-banner">
+  <div class="container">
+    <span class="page-banner__kicker">Sistema de diseño · Tokens y componentes BEM</span>
+    <h1 class="page-banner__title">Guía de Estilo</h1>
+    <p class="page-banner__lead">
+      Documentación viva de la identidad visual de Classic Motor: paleta cromática, escala
+      tipográfica, espaciados, botones, campos de formulario y tarjetas reutilizables.
+    </p>
+  </div>
+</section>
+
+<div class="style-guide">
+  <div class="container">
+    <!-- 1. PALETA CROMÁTICA -->
+    <section class="sg-section" aria-labelledby="sg-colors-title">
+      <div class="section-header">
+        <span class="section-header__kicker">01 · Tokens de color</span>
+        <h2 id="sg-colors-title" class="section-header__title">Paleta cromática</h2>
+        <p class="section-header__subtitle">
+          Centralizada en <code>src/styles/_variables.scss</code>. Pulse sobre cualquier muestra
+          para copiar su código hexadecimal.
+        </p>
+      </div>
+
+      @if (copiedToken(); as token) {
+        <p class="sg-feedback" role="status">
+          Copiado el valor asociado al token <strong>{{ token }}</strong>.
+        </p>
+      }
+
+      <div class="sg-colors-grid">
+        @for (color of colorTokens; track color.token) {
+          <article class="swatch-card">
+            <button
+              type="button"
+              class="swatch-card__color"
+              [class]="'swatch-card__color swatch-card__color--' + color.modifier"
+              [attr.aria-label]="'Copiar código ' + color.hex + ' de ' + color.name"
+              (click)="copyHex(color)"
+            >
+              <span class="swatch-card__hex">{{ color.hex }}</span>
+            </button>
+            <div class="swatch-card__body">
+              <h3 class="swatch-card__name">{{ color.name }}</h3>
+              <code class="swatch-card__token">{{ color.token }}</code>
+              <p class="swatch-card__usage">{{ color.usage }}</p>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+
+    <!-- 2. TIPOGRAFÍA -->
+    <section class="sg-section" aria-labelledby="sg-typography-title">
+      <div class="section-header">
+        <span class="section-header__kicker">02 · Tipografías y jerarquía</span>
+        <h2 id="sg-typography-title" class="section-header__title">Sistema tipográfico</h2>
+        <p class="section-header__subtitle">
+          Combinación editorial entre <strong>Playfair Display</strong> (serif para títulos) y
+          <strong>Source Sans 3</strong> (sans-serif limpia para lectura, formularios y navegación).
+        </p>
+      </div>
+
+      <div class="sg-type-list">
+        <div class="sg-type-row">
+          <span class="sg-type-row__meta">H1 · Playfair Display · clamp(2.25rem, 5vw, 4.25rem)</span>
+          <p class="sg-type-row__sample sg-type-row__sample--h1">
+            I Rally &amp; Concentración Histórica
+          </p>
+        </div>
+        <div class="sg-type-row">
+          <span class="sg-type-row__meta">H2 · Playfair Display · clamp(1.75rem, 3.2vw, 2.5rem)</span>
+          <p class="sg-type-row__sample sg-type-row__sample--h2">
+            Tradición automovilística y precisión técnica
+          </p>
+        </div>
+        <div class="sg-type-row">
+          <span class="sg-type-row__meta">H3 · Playfair Display · 1.375rem (22px)</span>
+          <p class="sg-type-row__sample sg-type-row__sample--h3">
+            1963 Jaguar E-Type Series 1 Coupé
+          </p>
+        </div>
+        <div class="sg-type-row">
+          <span class="sg-type-row__meta">Kicker · Source Sans 3 · 0.75rem · Uppercase</span>
+          <p class="section-header__kicker">Edición Inaugural · Regularidad Histórica</p>
+        </div>
+        <div class="sg-type-row">
+          <span class="sg-type-row__meta">Cuerpo · Source Sans 3 · 1rem (16px) / 1.6 line-height</span>
+          <p class="sg-type-row__sample sg-type-row__sample--body">
+            El recorrido discurre por la carretera costera GI-682 entre Tossa de Mar y Sant Feliu
+            de Guíxols, combinando paisajes del Mediterráneo con parque cerrado tradicional.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ESPACIADOS -->
+    <section class="sg-section" aria-labelledby="sg-spacing-title">
+      <div class="section-header">
+        <span class="section-header__kicker">03 · Ritmo espacial</span>
+        <h2 id="sg-spacing-title" class="section-header__title">Escala de espaciados</h2>
+      </div>
+
+      <div class="sg-spacing-list">
+        @for (space of spacingTokens; track space.token) {
+          <div class="spacing-row">
+            <code class="spacing-row__token">{{ space.token }}</code>
+            <span class="spacing-row__value">{{ space.rem }} ({{ space.px }})</span>
+            <span [class]="'spacing-row__bar spacing-row__bar--' + space.modifier"></span>
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- 4. BOTONES Y ESTADOS -->
+    <section class="sg-section" aria-labelledby="sg-buttons-title">
+      <div class="section-header">
+        <span class="section-header__kicker">04 · Botones y estados</span>
+        <h2 id="sg-buttons-title" class="section-header__title">Variantes e interacción</h2>
+        <p class="section-header__subtitle">
+          Pruebe la navegación con teclado (Tab) para verificar el indicador <code>:focus-visible</code>
+          o alterne el estado deshabilitado.
+        </p>
+      </div>
+
+      <div class="sg-buttons-panel">
+        <div class="sg-buttons-controls">
+          <app-button variant="outline" size="sm" (click)="toggleDemoDisabled()">
+            {{ demoDisabled() ? 'Habilitar botones de prueba' : 'Simular estado disabled' }}
+          </app-button>
+        </div>
+
+        <div class="sg-buttons-group">
+          <app-button variant="primary" [disabled]="demoDisabled()">Primary</app-button>
+          <app-button variant="burgundy" [disabled]="demoDisabled()">Burgundy</app-button>
+          <app-button variant="leather" [disabled]="demoDisabled()">Leather</app-button>
+          <app-button variant="outline" [disabled]="demoDisabled()">Outline</app-button>
+          <app-button variant="primary" [disabled]="true">Siempre Disabled</app-button>
+        </div>
+
+        <div class="sg-buttons-dark">
+          <app-button variant="outline-light" [disabled]="demoDisabled()">
+            Outline Light (sobre verde oscuro)
+          </app-button>
+          <app-button variant="leather" size="sm" [disabled]="demoDisabled()">
+            Botón Small
+          </app-button>
+          <app-button variant="leather" size="lg" [disabled]="demoDisabled()">
+            Botón Large
+          </app-button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. INPUTS Y SELECTS -->
+    <section class="sg-section" aria-labelledby="sg-forms-title">
+      <div class="section-header">
+        <span class="section-header__kicker">05 · Formularios</span>
+        <h2 id="sg-forms-title" class="section-header__title">Inputs, selects y estados</h2>
+      </div>
+
+      <div class="sg-forms-grid">
+        <div class="sg-field">
+          <label class="sg-field__label" for="sg-input-default">Input estándar</label>
+          <input
+            id="sg-input-default"
+            type="text"
+            class="sg-field__control"
+            placeholder="Ej. Aston Martin DB5"
+          />
+        </div>
+
+        <div class="sg-field sg-field--valid">
+          <label class="sg-field__label" for="sg-input-valid">Input válido</label>
+          <input
+            id="sg-input-valid"
+            type="text"
+            class="sg-field__control"
+            value="1964"
+            readonly
+          />
+          <span class="sg-field__hint sg-field__hint--valid">Año verificado en categoría clásica.</span>
+        </div>
+
+        <div class="sg-field sg-field--error">
+          <label class="sg-field__label" for="sg-input-error">Input con error</label>
+          <input
+            id="sg-input-error"
+            type="email"
+            class="sg-field__control"
+            value="piloto@"
+            aria-invalid="true"
+          />
+          <span class="sg-field__hint sg-field__hint--error">
+            Introduzca un correo electrónico válido.
+          </span>
+        </div>
+
+        <div class="sg-field">
+          <label class="sg-field__label" for="sg-select-default">Select de categoría</label>
+          <select id="sg-select-default" class="sg-field__control">
+            <option>Gran Turismo</option>
+            <option>Deportivo Clásico</option>
+            <option>Rally Histórico</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CARDS Y COMPONENTES -->
+    <section class="sg-section" aria-labelledby="sg-cards-title">
+      <div class="section-header">
+        <span class="section-header__kicker">06 · Componentes reutilizables</span>
+        <h2 id="sg-cards-title" class="section-header__title">Badges y tarjeta de vehículo</h2>
+      </div>
+
+      <div class="sg-badges">
+        <span class="rally-badge">Badge Estándar</span>
+        <span class="rally-badge rally-badge--dark">Badge Oscuro</span>
+        <span class="rally-badge rally-badge--burgundy">Badge Burdeos</span>
+      </div>
+
+      <div class="sg-card-demo">
+        <app-vehicle-card [vehicle]="sampleVehicle" [featured]="true" [showDetailsAction]="true" />
+      </div>
+    </section>
+  </div>
+</div>

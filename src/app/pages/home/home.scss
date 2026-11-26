@@ -1,0 +1,420 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// 1. HERO
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 78vh;
+  background-color: $color-dark-green;
+  color: $color-warm-white;
+  overflow: hidden;
+
+  @include respond-to(desktop) {
+    min-height: 84vh;
+    align-items: center;
+  }
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba($color-dark-green, 0.9) 0%,
+    rgba($color-dark-green, 0.72) 48%,
+    rgba($color-dark-green, 0.35) 100%
+  );
+}
+
+.hero__content {
+  position: relative;
+  z-index: $z-base;
+  padding-block: $space-10 $space-8;
+}
+
+.hero__plate {
+  max-width: 42rem;
+  padding-left: $space-5;
+  border-left: 3px solid $color-leather;
+}
+
+.hero__kicker {
+  @include editorial-kicker($color-leather);
+  margin-bottom: $space-3;
+}
+
+.hero__title {
+  font-family: $font-serif;
+  font-size: $font-size-hero;
+  line-height: 1.08;
+  color: $color-warm-white;
+  margin-bottom: $space-4;
+}
+
+.hero__meta {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $color-leather-light;
+  margin-bottom: $space-4;
+}
+
+.hero__lead {
+  font-size: $font-size-md;
+  line-height: $line-height-base;
+  color: $color-cream;
+  margin-bottom: $space-6;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+}
+
+// 2. INTRODUCCIÓN Y CIFRAS
+.intro-section {
+  padding-block: $space-10;
+  background-color: $color-warm-white;
+  border-bottom: $border-thin;
+
+  @include respond-to(desktop) {
+    padding-block: $space-12;
+  }
+}
+
+.intro-section__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-8;
+  align-items: start;
+
+  @include respond-to(desktop) {
+    grid-template-columns: 1.25fr 1fr;
+    gap: $space-10;
+  }
+}
+
+.intro-section__text {
+  font-size: $font-size-md;
+  color: $color-charcoal-muted;
+  margin-bottom: $space-4;
+}
+
+.intro-section__stats {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-4;
+  margin: 0;
+
+  @include respond-to(tablet) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.intro-section__stat {
+  padding: $space-5;
+  background-color: $color-cream;
+  border: $border-thin;
+  border-top: 3px solid $color-british-green;
+  border-radius: $radius-xs;
+}
+
+.intro-section__stat-value {
+  font-family: $font-serif;
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  color: $color-dark-green;
+  margin-bottom: $space-1;
+}
+
+.intro-section__stat-label {
+  margin: 0;
+  font-size: $font-size-sm;
+  color: $color-charcoal-muted;
+}
+
+// 3. VEHÍCULOS DESTACADOS
+.featured-section {
+  padding-block: $space-10;
+  background-color: $color-cream;
+
+  @include respond-to(desktop) {
+    padding-block: $space-12;
+  }
+}
+
+.featured-section__header {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  margin-bottom: $space-7;
+
+  @include respond-to(tablet) {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .section-header {
+    margin-bottom: 0;
+  }
+}
+
+.featured-section__more {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: $color-burgundy;
+  border-bottom: 1px solid $color-burgundy;
+  padding-bottom: 2px;
+  white-space: nowrap;
+
+  &:hover {
+    color: $color-dark-green;
+    border-color: $color-dark-green;
+  }
+}
+
+.featured-section__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-6;
+
+  @include respond-to(tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-to(desktop) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.featured-section__status {
+  color: $color-charcoal-muted;
+}
+
+// 4. SECCIÓN EDITORIAL
+.editorial-section {
+  padding-block: $space-10;
+  background-color: $color-warm-white;
+
+  @include respond-to(desktop) {
+    padding-block: $space-12;
+  }
+}
+
+.editorial-section__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-7;
+  align-items: center;
+
+  @include respond-to(desktop) {
+    grid-template-columns: 1.05fr 1fr;
+    gap: $space-10;
+  }
+}
+
+.editorial-section__figure {
+  margin: 0;
+  background-color: $color-surface-elevated;
+  padding: $space-3;
+  border: $border-thin;
+  box-shadow: $shadow-md;
+}
+
+.editorial-section__image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.editorial-section__caption {
+  padding-top: $space-3;
+  font-size: $font-size-xs;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $color-charcoal-muted;
+}
+
+.editorial-section__paragraph {
+  font-size: $font-size-md;
+  color: $color-charcoal-muted;
+  margin-bottom: $space-4;
+}
+
+.editorial-section__actions {
+  margin-top: $space-6;
+}
+
+// 5. PRESENTACIÓN DE LA RUTA
+.route-preview {
+  padding-block: $space-10;
+  background-color: $color-cream;
+  border-top: $border-thin;
+  border-bottom: $border-thin;
+
+  @include respond-to(desktop) {
+    padding-block: $space-12;
+  }
+}
+
+.route-preview__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-5;
+
+  @include respond-to(tablet) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.route-preview__card {
+  @include card-surface;
+  padding: $space-6;
+  border-top: 3px solid $color-burgundy;
+}
+
+.route-preview__card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $space-4;
+}
+
+.route-preview__distance {
+  font-family: $font-serif;
+  font-weight: $font-weight-bold;
+  color: $color-british-green;
+}
+
+.route-preview__card-title {
+  font-size: $font-size-lg;
+  margin-bottom: $space-2;
+}
+
+.route-preview__card-text {
+  font-size: $font-size-sm;
+  color: $color-charcoal-muted;
+}
+
+// 6. PUNTO DE ENCUENTRO Y MAPA
+.meeting-section {
+  padding-block: $space-10;
+  background-color: $color-warm-white;
+
+  @include respond-to(desktop) {
+    padding-block: $space-12;
+  }
+}
+
+.meeting-section__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-8;
+  align-items: center;
+
+  @include respond-to(desktop) {
+    grid-template-columns: 1fr 1.15fr;
+  }
+}
+
+.meeting-section__text {
+  font-size: $font-size-md;
+  color: $color-charcoal-muted;
+  margin-bottom: $space-5;
+}
+
+.meeting-section__details {
+  display: grid;
+  gap: $space-3;
+  margin: 0 0 $space-6;
+  padding: $space-4;
+  background-color: $color-cream;
+  border-left: 3px solid $color-leather;
+}
+
+.meeting-section__detail {
+  dt {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: $color-burgundy;
+  }
+
+  dd {
+    margin: 2px 0 0;
+    font-size: $font-size-sm;
+    color: $color-dark-green;
+    font-weight: $font-weight-medium;
+  }
+}
+
+.meeting-section__map-card {
+  background-color: $color-surface-elevated;
+  padding: $space-3;
+  border: $border-thin;
+  box-shadow: $shadow-md;
+}
+
+.meeting-section__map {
+  width: 100%;
+  height: auto;
+}
+
+// 7. CTA FINAL
+.cta-banner {
+  background-color: $color-british-green;
+  color: $color-warm-white;
+  padding-block: $space-10;
+  border-top: 3px solid $color-leather;
+}
+
+.cta-banner__inner {
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+
+  @include respond-to(desktop) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.cta-banner__kicker {
+  @include editorial-kicker($color-leather);
+  margin-bottom: $space-2;
+}
+
+.cta-banner__title {
+  font-family: $font-serif;
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  color: $color-warm-white;
+  margin-bottom: $space-2;
+}
+
+.cta-banner__text {
+  max-width: 38rem;
+  color: $color-cream;
+}

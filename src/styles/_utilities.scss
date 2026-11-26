@@ -1,0 +1,256 @@
+// ==========================================================================
+// UTILIDADES Y CLASES GLOBALES BEM — CLASSIC MOTOR
+// ==========================================================================
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.container {
+  @include container;
+}
+
+// Oculto visualmente, accesible para lectores de pantalla
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Enlace de salto para navegación por teclado
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: $space-4;
+  z-index: $z-modal;
+  padding: $space-3 $space-5;
+  background-color: $color-dark-green;
+  color: $color-warm-white;
+  font-weight: $font-weight-semibold;
+  border: 2px solid $color-leather;
+  border-radius: $radius-xs;
+  text-decoration: none;
+
+  &:focus {
+    top: $space-4;
+  }
+}
+
+// Cabecera de sección editorial reutilizable
+.section-header {
+  max-width: 44rem;
+  margin-bottom: $space-7;
+
+  &__kicker {
+    @include editorial-kicker($color-burgundy);
+    margin-bottom: $space-2;
+  }
+
+  &__title {
+    font-family: $font-serif;
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    font-weight: $font-weight-semibold;
+    line-height: $line-height-tight;
+    color: $color-dark-green;
+    margin-bottom: $space-3;
+  }
+
+  &__subtitle {
+    font-size: $font-size-md;
+    color: $color-charcoal-muted;
+    line-height: $line-height-base;
+  }
+
+  &--centered {
+    text-align: center;
+    margin-inline: auto;
+  }
+
+  &--light {
+    .section-header__kicker {
+      color: $color-leather;
+    }
+
+    .section-header__title {
+      color: $color-warm-white;
+    }
+
+    .section-header__subtitle {
+      color: $color-cream;
+    }
+  }
+}
+
+// Separador fino con detalle clásico
+.editorial-divider {
+  width: 4.5rem;
+  height: 2px;
+  background-color: $color-leather;
+  border: 0;
+  margin: $space-4 0;
+
+  &--centered {
+    margin-inline: auto;
+  }
+}
+
+// Cabecera de página interior (Catálogo, Itinerario, Inscripción, Guía de estilo)
+.page-banner {
+  background-color: $color-dark-green;
+  color: $color-warm-white;
+  padding-block: $space-8 $space-7;
+  border-bottom: 3px solid $color-leather;
+
+  @include respond-to(tablet) {
+    padding-block: $space-10 $space-8;
+  }
+
+  &__kicker {
+    @include editorial-kicker($color-leather);
+    margin-bottom: $space-2;
+  }
+
+  &__title {
+    font-family: $font-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: $font-weight-semibold;
+    line-height: $line-height-tight;
+    color: $color-warm-white;
+    margin-bottom: $space-3;
+  }
+
+  &__lead {
+    max-width: 42rem;
+    font-size: $font-size-md;
+    color: $color-cream;
+    line-height: $line-height-base;
+  }
+}
+
+// Placa numérica de rally (dorsal / etiqueta histórica)
+.rally-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-1 $space-3;
+  font-family: $font-sans;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid $color-leather;
+  border-radius: $radius-xs;
+  background-color: $color-cream;
+  color: $color-dark-green;
+
+  &--dark {
+    background-color: $color-british-green;
+    color: $color-warm-white;
+    border-color: $color-leather;
+  }
+
+  &--burgundy {
+    background-color: $color-burgundy;
+    color: $color-warm-white;
+    border-color: $color-burgundy;
+  }
+}
+
+// Clases globales de botón reutilizables (para enlace/button y guía de estilo)
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  padding: 0.8rem 1.6rem;
+  font-family: $font-sans;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: $radius-xs;
+  cursor: pointer;
+  transition: background-color $transition-fast, color $transition-fast, border-color $transition-fast, transform $transition-fast;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:disabled,
+  &--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  &--primary {
+    background-color: $color-british-green;
+    color: $color-warm-white;
+    border-color: $color-british-green;
+
+    &:hover:not(:disabled) {
+      background-color: $color-dark-green;
+      border-color: $color-dark-green;
+    }
+  }
+
+  &--burgundy {
+    background-color: $color-burgundy;
+    color: $color-warm-white;
+    border-color: $color-burgundy;
+
+    &:hover:not(:disabled) {
+      background-color: $color-burgundy-dark;
+      border-color: $color-burgundy-dark;
+    }
+  }
+
+  &--leather {
+    background-color: $color-leather;
+    color: $color-dark-green;
+    border-color: $color-leather;
+
+    &:hover:not(:disabled) {
+      background-color: $color-leather-light;
+      border-color: $color-leather-light;
+    }
+  }
+
+  &--outline {
+    background-color: transparent;
+    color: $color-british-green;
+    border-color: $color-british-green;
+
+    &:hover:not(:disabled) {
+      background-color: $color-british-green;
+      color: $color-warm-white;
+    }
+  }
+
+  &--outline-light {
+    background-color: transparent;
+    color: $color-warm-white;
+    border-color: $color-leather;
+
+    &:hover:not(:disabled) {
+      background-color: $color-leather;
+      color: $color-dark-green;
+    }
+  }
+
+  &--sm {
+    padding: 0.55rem 1.1rem;
+    font-size: $font-size-xs;
+  }
+
+  &--lg {
+    padding: 1rem 2rem;
+    font-size: $font-size-base;
+  }
+}
