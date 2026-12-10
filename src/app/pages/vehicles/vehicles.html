@@ -1,183 +1,74 @@
-<section class="page-banner">
-  <div class="container">
-    <span class="page-banner__kicker">Parque cerrado · Archivo histórico</span>
-    <h1 class="page-banner__title">Catálogo de Vehículos</h1>
-    <p class="page-banner__lead">
-      Relación de automóviles clásicos admitidos en el I Rally &amp; Concentración Histórica Classic
-      Motor. Utilice los filtros para explorar por categoría, década, fabricante o modelo.
+<section class="vehicles-page">
+
+  <header class="vehicles-page__header">
+    <span class="vehicles-page__kicker">Parque cerrado · Edición 2026</span>
+
+    <h1>Catálogo de vehículos</h1>
+
+    <p>
+      Descubre los automóviles históricos que participan en esta primera
+      edición. Busca por nombre o filtra por categoría.
     </p>
-  </div>
-</section>
+  </header>
 
-<section class="catalog-section" aria-label="Filtros y listado de vehículos">
-  <div class="container">
-    <form class="catalog-filters" (submit)="$event.preventDefault()" aria-label="Filtrar vehículos">
-      <div class="catalog-filters__grid">
-        <div class="catalog-filters__field">
-          <label class="catalog-filters__label" for="vehicle-search">Buscar modelo o marca</label>
-          <input
-            id="vehicle-search"
-            class="catalog-filters__input"
-            type="search"
-            placeholder="Ej. Jaguar, 911, Spider..."
-            [value]="searchQuery()"
-            (input)="onSearchInput($event)"
-          />
-        </div>
+  <div class="vehicles-page__body">
 
-        <div class="catalog-filters__field">
-          <label class="catalog-filters__label" for="vehicle-category">Categoría</label>
-          <select
-            id="vehicle-category"
-            class="catalog-filters__select"
-            [value]="selectedCategory()"
-            (change)="onCategoryChange($event)"
+    <div class="vehicles-page__toolbar">
+
+      <label class="vehicles-page__search-label" for="vehicle-search">Buscar vehículo</label>
+      <input
+        #searchInput
+        id="vehicle-search"
+        class="vehicles-page__search"
+        type="search"
+        placeholder="Buscar vehículo..."
+        (input)="searchVehicles($event)"
+      />
+
+      <div class="vehicles-page__filters" role="group" aria-label="Filtrar por categoría">
+        @for (category of categories; track category) {
+          <button
+            type="button"
+            [class.active]="selectedCategory === category"
+            [attr.aria-pressed]="selectedCategory === category"
+            (click)="filterByCategory(category)"
           >
-            <option value="all">Todas las categorías</option>
-            @for (category of categories(); track category) {
-              <option [value]="category">{{ category }}</option>
-            }
-          </select>
-        </div>
-
-        <div class="catalog-filters__field">
-          <label class="catalog-filters__label" for="vehicle-decade">Década</label>
-          <select
-            id="vehicle-decade"
-            class="catalog-filters__select"
-            [value]="selectedDecade()"
-            (change)="onDecadeChange($event)"
-          >
-            <option value="all">Todas las décadas</option>
-            @for (decade of decades(); track decade) {
-              <option [value]="decade">Década {{ decade }}</option>
-            }
-          </select>
-        </div>
-
-        <div class="catalog-filters__field">
-          <label class="catalog-filters__label" for="vehicle-manufacturer">Fabricante</label>
-          <select
-            id="vehicle-manufacturer"
-            class="catalog-filters__select"
-            [value]="selectedManufacturer()"
-            (change)="onManufacturerChange($event)"
-          >
-            <option value="all">Todos los fabricantes</option>
-            @for (manufacturer of manufacturers(); track manufacturer) {
-              <option [value]="manufacturer">{{ manufacturer }}</option>
-            }
-          </select>
-        </div>
-      </div>
-
-      <div class="catalog-filters__bar">
-        <p class="catalog-filters__count" aria-live="polite">
-          Mostrando <strong>{{ filteredVehicles().length }}</strong> de
-          <strong>{{ allVehicles().length }}</strong> vehículos históricos
-        </p>
-
-        <app-button
-          variant="outline"
-          size="sm"
-          [disabled]="!hasActiveFilters()"
-          (click)="clearFilters()"
-        >
-          Limpiar filtros
-        </app-button>
-      </div>
-    </form>
-
-    @if (loading()) {
-      <p class="catalog-section__feedback" role="status">Cargando catálogo de vehículos...</p>
-    } @else if (error(); as errorMsg) {
-      <p class="catalog-section__feedback catalog-section__feedback--error" role="alert">
-        {{ errorMsg }}
-      </p>
-    } @else if (filteredVehicles().length === 0) {
-      <div class="catalog-empty">
-        <h2 class="catalog-empty__title">Sin vehículos coincidentes</h2>
-        <p class="catalog-empty__text">
-          Ningún automóvil del archivo cumple con la combinación actual de filtros.
-        </p>
-        <app-button variant="primary" (click)="clearFilters()">
-          Restablecer catálogo completo
-        </app-button>
-      </div>
-    } @else {
-      <div class="catalog-grid">
-        @for (vehicle of filteredVehicles(); track vehicle.id) {
-          <app-vehicle-card
-            [vehicle]="vehicle"
-            [featured]="vehicle.destacado"
-            (selectVehicle)="openVehicleDetail($event)"
-          />
+            {{ category }}
+          </button>
         }
       </div>
-    }
-  </div>
-</section>
 
-@if (selectedVehicle(); as vehicle) {
-  <div
-    class="vehicle-modal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modal-vehicle-title"
-    (click)="closeVehicleDetail()"
-  >
-    <div class="vehicle-modal__dialog" (click)="$event.stopPropagation()">
-      <button
-        type="button"
-        class="vehicle-modal__close"
-        aria-label="Cerrar ficha histórica"
-        (click)="closeVehicleDetail()"
-      >
-        &times;
-      </button>
-
-      <div class="vehicle-modal__layout">
-        <div class="vehicle-modal__media">
-          <img
-            class="vehicle-modal__image"
-            [src]="vehicle.imagen"
-            [alt]="'Fotografía de detalle del ' + vehicle.marca + ' ' + vehicle.modelo + ' de ' + vehicle.anio"
-          />
-        </div>
-
-        <div class="vehicle-modal__content">
-          <div class="vehicle-modal__badges">
-            <span class="rally-badge rally-badge--dark">Dorsal N.º {{ vehicle.dorsal }}</span>
-            <span class="rally-badge">{{ vehicle.categoria }}</span>
-          </div>
-
-          <h2 id="modal-vehicle-title" class="vehicle-modal__title">
-            {{ vehicle.marca }} {{ vehicle.modelo }}
-          </h2>
-
-          <dl class="vehicle-modal__specs">
-            <div class="vehicle-modal__spec">
-              <dt>Año</dt>
-              <dd>{{ vehicle.anio }} ({{ vehicle.decada }})</dd>
-            </div>
-            <div class="vehicle-modal__spec">
-              <dt>Fabricante</dt>
-              <dd>{{ vehicle.fabricante }}</dd>
-            </div>
-            <div class="vehicle-modal__spec">
-              <dt>Potencia</dt>
-              <dd>{{ vehicle.potencia }}</dd>
-            </div>
-          </dl>
-
-          <p class="vehicle-modal__description">{{ vehicle.descripcion }}</p>
-
-          <div class="vehicle-modal__history">
-            <h3 class="vehicle-modal__history-title">Nota histórica</h3>
-            <p class="vehicle-modal__history-text">{{ vehicle.historia }}</p>
-          </div>
-        </div>
-      </div>
     </div>
+
+    <p class="vehicles-page__count" aria-live="polite">
+      {{ filteredVehicles.length }}
+      {{ filteredVehicles.length === 1 ? 'vehículo encontrado' : 'vehículos encontrados' }}
+    </p>
+
+    <div class="vehicles-page__grid">
+      @for (vehicle of filteredVehicles; track vehicle.id) {
+        <app-vehicle-card
+          [name]="vehicle.name"
+          [category]="vehicle.category"
+          [description]="vehicle.description"
+          [image]="vehicle.image"
+          [year]="vehicle.year"
+        />
+      } @empty {
+        <div class="vehicles-page__empty">
+          <p>No se han encontrado vehículos.</p>
+          <button type="button" (click)="resetFilters(searchInput)">
+            Limpiar filtros
+          </button>
+        </div>
+      }
+    </div>
+
+    <div class="vehicles-page__cta">
+      <p>¿Tienes un automóvil histórico fabricado hasta 1985?</p>
+      <a routerLink="/inscripcion">Inscribe tu vehículo →</a>
+    </div>
+
   </div>
-}
+
+</section>

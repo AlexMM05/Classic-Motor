@@ -1,195 +1,64 @@
-<section class="page-banner">
-  <div class="container">
-    <span class="page-banner__kicker">Libro de ruta · Costa Brava · 17 de octubre de 2026</span>
-    <h1 class="page-banner__title">Itinerario y Programa</h1>
-    <p class="page-banner__lead">
-      Recorrido costero por la carretera panorámica GI-682 entre acantilados y vistas al
-      Mediterráneo, con salida en Tossa de Mar y destino final en Sant Feliu de Guíxols.
+<section class="itinerary-page">
+
+  <header class="itinerary-page__header">
+
+    <span class="itinerary-page__kicker">Costa Brava · Girona</span>
+
+    <h1>El recorrido</h1>
+
+    <p>
+      Una ruta histórica por una de las carreteras costeras más
+      espectaculares de Cataluña. Disfruta del paisaje mediterráneo,
+      las curvas y el encanto de los pueblos de la Costa Brava.
     </p>
-  </div>
-</section>
 
-<section class="route-map-section" aria-labelledby="route-map-title">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-header__kicker">Presentación de la ruta</span>
-      <h2 id="route-map-title" class="section-header__title">
-        Trazado por la GI-682 y puntos de paso
-      </h2>
-      <p class="section-header__subtitle">
-        Seleccione cualquiera de los enclaves del recorrido para consultar su papel dentro del libro
-        de ruta entre Tossa de Mar y Sant Feliu de Guíxols.
-      </p>
-    </div>
+  </header>
 
-    <div class="route-map-section__grid">
-      <div class="route-map-section__canvas-wrap">
-        <svg
-          class="route-map-section__svg"
-          viewBox="0 0 640 420"
-          role="img"
-          aria-labelledby="itinerary-map-title"
-        >
-          <title id="itinerary-map-title">
-            Mapa interactivo de la ruta GI-682 entre Tossa de Mar y Sant Feliu de Guíxols
-          </title>
+  <section class="itinerary-page__stages">
 
-          <rect width="640" height="420" fill="#EAE6DC" />
-          <path
-            d="M 110 420 C 145 345, 225 275, 315 225 C 395 180, 475 145, 560 90 L 640 55 L 640 420 Z"
-            fill="#D4DFE0"
-            stroke="#9EB4B7"
-            stroke-width="1.5"
-          />
-          <rect x="14" y="14" width="612" height="392" fill="none" stroke="#C3A77D" stroke-width="1.5" />
+    <h2>Programa de la jornada</h2>
 
-          <path d="M25 215 C 95 190, 150 155, 220 105 C 285 60, 345 45, 420 30" fill="none" stroke="#D5CFC2" stroke-width="1.5" />
-          <path d="M35 295 C 100 265, 165 215, 235 160 C 310 100, 385 80, 470 45" fill="none" stroke="#D5CFC2" stroke-width="1.5" />
+    <div class="itinerary-page__timeline">
 
-          <path
-            d="M 135 315 C 165 275, 200 255, 240 235 C 275 215, 285 165, 310 145 C 340 122, 380 152, 415 140 C 455 126, 480 112, 510 95"
-            fill="none"
-            stroke="#14352B"
-            stroke-width="4"
-            stroke-dasharray="8 5"
-          />
+      @for (stage of stages; track stage.id) {
 
-          <text x="442" y="325" fill="#4E6A6D" font-size="14" font-style="italic" font-family="Georgia, serif">
-            Mar Mediterráneo
-          </text>
+        <article class="stage-card">
 
-          @for (cp of checkpoints; track cp.id) {
-            <g
-              class="route-map-section__pin"
-              (click)="selectCheckpoint(cp.id)"
-              role="button"
-              tabindex="0"
-              [attr.aria-label]="'Seleccionar ' + cp.name"
-              (keydown.enter)="selectCheckpoint(cp.id)"
-              (keydown.space)="selectCheckpoint(cp.id); $event.preventDefault()"
-            >
-              <circle
-                [attr.cx]="cp.cx"
-                [attr.cy]="cp.cy"
-                [attr.r]="selectedCheckpointId() === cp.id ? 12 : 8"
-                [attr.fill]="selectedCheckpointId() === cp.id ? '#782E36' : '#14352B'"
-                stroke="#F7F5F0"
-                stroke-width="2.5"
-              />
-              <text
-                [attr.x]="cp.cx + 14"
-                [attr.y]="cp.cy + 4"
-                fill="#0D211B"
-                font-size="11"
-                font-weight="700"
-              >
-                {{ cp.code }}
-              </text>
-            </g>
-          }
-        </svg>
-      </div>
-
-      <div class="route-map-section__panel">
-        <div class="route-map-section__checkpoints" role="tablist" aria-label="Puntos de paso de la ruta">
-          @for (cp of checkpoints; track cp.id) {
-            <button
-              type="button"
-              class="route-map-section__tab"
-              [class.route-map-section__tab--active]="selectedCheckpointId() === cp.id"
-              (click)="selectCheckpoint(cp.id)"
-            >
-              <span class="route-map-section__tab-code">{{ cp.code }}</span>
-              <span class="route-map-section__tab-name">{{ cp.name }}</span>
-            </button>
-          }
-        </div>
-
-        <article class="route-map-section__card" aria-live="polite">
-          <div class="route-map-section__card-meta">
-            <span class="rally-badge rally-badge--burgundy">{{ activeCheckpoint().code }}</span>
-            <span class="route-map-section__alt">{{ activeCheckpoint().sector }}</span>
+          <div class="stage-card__marker">
+            <span></span>
           </div>
-          <h3 class="route-map-section__card-title">{{ activeCheckpoint().name }}</h3>
-          <p class="route-map-section__card-role">{{ activeCheckpoint().role }}</p>
-          <p class="route-map-section__card-notes">{{ activeCheckpoint().notes }}</p>
-        </article>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section class="program-section" aria-labelledby="program-title">
-  <div class="container">
-    <div class="program-section__header">
-      <div class="section-header">
-        <span class="section-header__kicker">Programa cronológico</span>
-        <h2 id="program-title" class="section-header__title">Horarios de la jornada</h2>
-        <p class="section-header__subtitle">
-          Programa ficticio del evento desde la recepción matinal en Tossa de Mar hasta la clausura
-          en Sant Feliu de Guíxols.
-        </p>
-      </div>
+          <div class="stage-card__time">
+            {{ stage.time }}
+          </div>
 
-      <div class="program-section__filter" role="group" aria-label="Filtrar programa por franja horaria">
-        <button
-          type="button"
-          class="program-section__filter-btn"
-          [class.program-section__filter-btn--active]="activePeriod() === 'todos'"
-          (click)="setPeriod('todos')"
-        >
-          Todo el programa
-        </button>
-        <button
-          type="button"
-          class="program-section__filter-btn"
-          [class.program-section__filter-btn--active]="activePeriod() === 'manana'"
-          (click)="setPeriod('manana')"
-        >
-          Mañana (09:00–12:00)
-        </button>
-        <button
-          type="button"
-          class="program-section__filter-btn"
-          [class.program-section__filter-btn--active]="activePeriod() === 'tarde'"
-          (click)="setPeriod('tarde')"
-        >
-          Mediodía y Tarde (13:30–17:00)
-        </button>
-      </div>
-    </div>
+          <div class="stage-card__content">
 
-    <ol class="timeline">
-      @for (item of visibleMilestones(); track item.id) {
-        <li
-          class="timeline__item"
-          [class.timeline__item--highlight]="item.highlight"
-        >
-          <div class="timeline__aside">
-            <span class="timeline__day">
-              {{ item.period === 'manana' ? 'Mañana' : 'Tarde' }}
+            <span class="stage-card__location">
+              {{ stage.location }}
             </span>
-            <time class="timeline__time">{{ item.time }}</time>
+
+            <h3>{{ stage.title }}</h3>
+
+            <p>{{ stage.description }}</p>
+
           </div>
 
-          <div class="timeline__marker" aria-hidden="true"></div>
+        </article>
 
-          <article class="timeline__card">
-            <div class="timeline__card-top">
-              <span class="rally-badge">{{ item.phase }}</span>
-              <span class="timeline__location">{{ item.location }}</span>
-            </div>
-            <h3 class="timeline__title">{{ item.title }}</h3>
-            <p class="timeline__details">{{ item.details }}</p>
-          </article>
-        </li>
       }
-    </ol>
 
-    <div class="program-section__cta">
-      <app-button variant="primary" size="lg" routerLink="/inscripcion">
-        Confirmar participación en el rally
-      </app-button>
     </div>
-  </div>
+
+    <p class="itinerary-page__note">
+      * Horarios orientativos. El programa definitivo se comunicará a los
+      participantes inscritos.
+    </p>
+
+    <div class="itinerary-page__cta">
+      <a routerLink="/inscripcion">Reserva tu plaza en el rally →</a>
+    </div>
+
+  </section>
+
 </section>

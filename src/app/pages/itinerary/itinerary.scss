@@ -1,288 +1,214 @@
-@use 'variables' as *;
-@use 'mixins' as *;
+// ==============================
+// Página completa
+// ==============================
 
-.route-map-section {
-  padding-block: $space-10;
-  background-color: $color-warm-white;
-  border-bottom: $border-thin;
+.itinerary-page {
+  min-height: 100vh;
+  background-color: #f5f1e8;
+  color: #0d211b;
 }
 
-.route-map-section__grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: $space-6;
-  align-items: start;
+// ==============================
+// Cabecera de la página
+// ==============================
 
-  @include respond-to(desktop) {
-    grid-template-columns: 1.15fr 1fr;
-    gap: $space-8;
-  }
-}
-
-.route-map-section__canvas-wrap {
-  background-color: $color-surface-elevated;
-  padding: $space-3;
-  border: $border-thin;
-  box-shadow: $shadow-md;
-}
-
-.route-map-section__svg {
-  width: 100%;
-  height: auto;
-}
-
-.route-map-section__pin {
-  cursor: pointer;
-}
-
-.route-map-section__panel {
-  display: flex;
-  flex-direction: column;
-  gap: $space-4;
-}
-
-.route-map-section__checkpoints {
-  display: grid;
-  gap: $space-2;
-}
-
-.route-map-section__tab {
-  display: flex;
-  align-items: center;
-  gap: $space-3;
-  width: 100%;
-  padding: $space-3 $space-4;
-  background-color: $color-cream;
-  border: $border-thin;
-  border-left: 3px solid transparent;
-  text-align: left;
-  cursor: pointer;
-  transition: background-color $transition-fast, border-color $transition-fast;
-
-  &:hover {
-    background-color: $color-surface-elevated;
-    border-left-color: $color-leather;
-  }
-
-  &--active {
-    background-color: $color-british-green;
-    color: $color-warm-white;
-    border-color: $color-british-green;
-    border-left-color: $color-leather;
-  }
-}
-
-.route-map-section__tab-code {
-  font-size: $font-size-xs;
-  font-weight: $font-weight-bold;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: $color-leather-dark;
-}
-
-.route-map-section__tab--active .route-map-section__tab-code {
-  color: $color-leather;
-}
-
-.route-map-section__tab-name {
-  font-weight: $font-weight-semibold;
-  font-size: $font-size-sm;
-}
-
-.route-map-section__card {
-  @include card-surface;
-  padding: $space-5;
-  border-top: 3px solid $color-burgundy;
-}
-
-.route-map-section__card-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: $space-3;
-}
-
-.route-map-section__alt {
-  font-size: $font-size-xs;
-  font-weight: $font-weight-bold;
-  text-transform: uppercase;
-  color: $color-charcoal-muted;
-}
-
-.route-map-section__card-title {
-  font-size: $font-size-lg;
-  margin-bottom: $space-1;
-}
-
-.route-map-section__card-role {
-  font-size: $font-size-xs;
-  font-weight: $font-weight-bold;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: $color-british-green;
-  margin-bottom: $space-3;
-}
-
-.route-map-section__card-notes {
-  font-size: $font-size-sm;
-  color: $color-charcoal-muted;
-}
-
-// PROGRAMA CRONOLÓGICO / TIMELINE
-.program-section {
-  padding-block: $space-10 $space-12;
-  background-color: $color-cream;
-}
-
-.program-section__header {
-  display: flex;
-  flex-direction: column;
-  gap: $space-4;
-  margin-bottom: $space-8;
-
-  @include respond-to(desktop) {
-    flex-direction: row;
-    align-items: flex-end;
-    justify-content: space-between;
-  }
-
-  .section-header {
-    margin-bottom: 0;
-  }
-}
-
-.program-section__filter {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: $space-2;
-}
-
-.program-section__filter-btn {
-  padding: 0.55rem 1rem;
-  font-size: $font-size-xs;
-  font-weight: $font-weight-bold;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  background-color: $color-warm-white;
-  color: $color-dark-green;
-  border: 1px solid $color-surface-border;
-  border-radius: $radius-xs;
-  cursor: pointer;
-
-  &:hover {
-    border-color: $color-british-green;
-  }
-
-  &--active {
-    background-color: $color-british-green;
-    color: $color-warm-white;
-    border-color: $color-british-green;
-  }
-}
-
-.timeline {
-  position: relative;
-  display: grid;
-  gap: $space-5;
-}
-
-.timeline__item {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: $space-3;
-  align-items: start;
-
-  @include respond-to(tablet) {
-    grid-template-columns: 8.5rem 1.5rem 1fr;
-    gap: $space-4;
-  }
-}
-
-.timeline__aside {
-  display: flex;
-  align-items: baseline;
-  gap: $space-3;
-
-  @include respond-to(tablet) {
-    flex-direction: column;
-    align-items: flex-end;
-    gap: $space-1;
-    padding-top: $space-4;
-    text-align: right;
-  }
-}
-
-.timeline__day {
-  font-size: $font-size-xs;
-  font-weight: $font-weight-bold;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: $color-burgundy;
-}
-
-.timeline__time {
-  font-family: $font-serif;
-  font-size: $font-size-lg;
-  font-weight: $font-weight-bold;
-  color: $color-dark-green;
-}
-
-.timeline__marker {
-  display: none;
-
-  @include respond-to(tablet) {
-    display: block;
-    position: relative;
-    width: 14px;
-    height: 14px;
-    margin-top: 1.4rem;
-    margin-inline: auto;
-    border-radius: 50%;
-    background-color: $color-warm-white;
-    border: 3px solid $color-british-green;
-  }
-}
-
-.timeline__item--highlight .timeline__marker {
-  background-color: $color-burgundy;
-  border-color: $color-leather;
-}
-
-.timeline__card {
-  @include card-surface;
-  padding: $space-5;
-}
-
-.timeline__item--highlight .timeline__card {
-  border-left: 4px solid $color-burgundy;
-}
-
-.timeline__card-top {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: $space-2;
-  margin-bottom: $space-3;
-}
-
-.timeline__location {
-  font-size: $font-size-xs;
-  font-weight: $font-weight-semibold;
-  color: $color-charcoal-muted;
-}
-
-.timeline__title {
-  font-size: $font-size-lg;
-  margin-bottom: $space-2;
-}
-
-.timeline__details {
-  font-size: $font-size-sm;
-  color: $color-charcoal-muted;
-}
-
-.program-section__cta {
-  margin-top: $space-8;
+.itinerary-page__header {
+  padding: 80px 24px;
+  background-color: #0d211b;
+  color: #f5f1e8;
   text-align: center;
+}
+
+.itinerary-page__kicker {
+  display: block;
+  margin-bottom: 16px;
+  color: #c9a27c;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.itinerary-page__header h1 {
+  margin: 0 0 20px;
+  color: #f5f1e8;
+  font-size: 3rem;
+}
+
+.itinerary-page__header p {
+  max-width: 680px;
+  margin: 0 auto;
+  color: #eae6dc;
+  line-height: 1.7;
+}
+
+// ==============================
+// Sección de etapas
+// ==============================
+
+.itinerary-page__stages {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 80px 24px;
+}
+
+.itinerary-page__stages h2 {
+  margin: 0 0 48px;
+  font-size: 2rem;
+  text-align: center;
+}
+
+// ==============================
+// Línea temporal
+// ==============================
+
+.itinerary-page__timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.itinerary-page__timeline::before {
+  content: '';
+  position: absolute;
+  left: 17px;
+  top: 20px;
+  bottom: 20px;
+  width: 2px;
+  background-color: #a47750;
+}
+
+// ==============================
+// Tarjeta de etapa
+// ==============================
+
+.stage-card {
+  display: grid;
+  grid-template-columns: 36px 90px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.stage-card__marker {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  padding-top: 12px;
+}
+
+.stage-card__marker span {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border: 3px solid #a47750;
+  border-radius: 50%;
+  background-color: #f5f1e8;
+}
+
+.stage-card__time {
+  padding-top: 6px;
+  color: #a47750;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.5rem;
+}
+
+.stage-card__content {
+  padding: 24px;
+  border-left: 3px solid #a47750;
+  background-color: #eae6dc;
+}
+
+.stage-card__location {
+  display: block;
+  margin-bottom: 8px;
+  color: #a47750;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.stage-card__content h3 {
+  margin: 0 0 10px;
+  font-size: 1.4rem;
+}
+
+.stage-card__content p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+// ==============================
+// Nota y enlace final
+// ==============================
+
+.itinerary-page__note {
+  margin-top: 40px;
+  color: #a47750;
+  font-size: 0.9rem;
+  font-style: italic;
+  text-align: center;
+}
+
+.itinerary-page__cta {
+  margin-top: 32px;
+  text-align: center;
+}
+
+.itinerary-page__cta a {
+  display: inline-block;
+  padding: 14px 28px;
+  background-color: #a47750;
+  color: #f5f1e8;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 0.2s;
+}
+
+.itinerary-page__cta a:hover {
+  background-color: #0d211b;
+}
+
+// ==============================
+// Responsive (móviles)
+// ==============================
+
+@media (max-width: 600px) {
+
+  .itinerary-page__header {
+    padding: 56px 20px;
+  }
+
+  .itinerary-page__header h1 {
+    font-size: 2.2rem;
+  }
+
+  .itinerary-page__stages {
+    padding: 56px 16px;
+  }
+
+  .stage-card {
+    grid-template-columns: 36px minmax(0, 1fr);
+    column-gap: 16px;
+    row-gap: 8px;
+  }
+
+  .stage-card__marker {
+    grid-row: 1 / span 2;
+  }
+
+  .stage-card__time {
+    grid-column: 2;
+    padding-top: 8px;
+    font-size: 1.25rem;
+  }
+
+  .stage-card__content {
+    grid-column: 2;
+  }
 }

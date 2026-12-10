@@ -1,11 +1,7 @@
-<a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+<app-header></app-header>
 
-<div class="app-shell">
-  <app-header />
+<main>
+  <router-outlet></router-outlet>
+</main>
 
-  <main id="main-content" class="app-shell__main" tabindex="-1">
-    <router-outlet />
-  </main>
-
-  <app-footer />
-</div>
+<app-footer></app-footer>

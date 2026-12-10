@@ -1,0 +1,163 @@
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: #0d211b;
+  color: #f5f1e8;
+  border-bottom: 2px solid #a47750;
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 24px;
+}
+
+// ==============================
+// Logo
+// ==============================
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+}
+
+.logo__title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 50px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  color: #f5f1e8;
+}
+
+.logo__subtitle {
+  margin-top: 4px;
+  color: #c9a27c;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+// ==============================
+// Navegación
+// ==============================
+
+nav {
+  display: flex;
+  gap: 35px;
+}
+
+nav a {
+  color: #f5f1e8;
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+nav a:hover {
+  color: #c9a27c;
+}
+
+nav a.active {
+  color: #c9a27c;
+  border-bottom-color: #a47750;
+}
+
+// ==============================
+// Botón hamburguesa (solo móvil)
+// ==============================
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: 1px solid #a47750;
+  background: transparent;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  height: 2px;
+  background-color: #f5f1e8;
+  transition: transform 0.25s, opacity 0.25s;
+}
+
+// Las tres rayas se convierten en una X
+.menu-toggle.open span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.open span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+// ==============================
+// Responsive
+// ==============================
+
+@media (max-width: 1000px) {
+  .logo__title {
+    font-size: 36px;
+  }
+
+  nav {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 760px) {
+  .header-container {
+    flex-wrap: wrap;
+    padding: 14px 20px;
+  }
+
+  .logo__title {
+    font-size: 28px;
+  }
+
+  .logo__subtitle {
+    font-size: 0.7rem;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  nav {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    gap: 0;
+  }
+
+  nav.open {
+    display: flex;
+  }
+
+  nav a {
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(201, 162, 124, 0.25);
+  }
+
+  nav a.active {
+    border-bottom-color: rgba(201, 162, 124, 0.25);
+  }
+}

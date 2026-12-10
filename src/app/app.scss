@@ -1,13 +1,11 @@
-.app-shell {
+// El componente raíz ocupa toda la altura de la ventana
+// y empuja el footer hacia abajo aunque una página tenga poco contenido.
+:host {
   display: flex;
   flex-direction: column;
-  min-height: 100dvh;
+  min-height: 100vh;
 }
 
-.app-shell__main {
+main {
   flex: 1;
-
-  &:focus {
-    outline: none;
-  }
 }

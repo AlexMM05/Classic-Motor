@@ -1,139 +1,90 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Button } from '../../shared/components/button/button';
-import { VehicleCategory } from '../../shared/models/vehicle.model';
+import { RouterLink } from '@angular/router';
+import { VEHICLE_CATEGORIES } from '../../data/vehicles';
 
+// Datos que mostramos en el resumen tras enviar la inscripción
 interface RegistrationSummary {
-  referenceCode: string;
-  nombre: string;
-  apellidos: string;
+  reference: string;
+  fullName: string;
   email: string;
-  telefono: string;
-  marca: string;
-  modelo: string;
-  anio: number;
-  matricula: string;
-  categoria: string;
-  potencia?: string;
+  vehicle: string;
+  category: string;
 }
 
 @Component({
-  imports: [ReactiveFormsModule, Button],
+  imports: [ReactiveFormsModule, RouterLink],
   selector: 'app-registration',
-  styleUrl: './registration.scss',
   templateUrl: './registration.html',
+  styleUrl: './registration.scss',
 })
 export class Registration {
+  // inject() obtiene el FormBuilder sin necesidad de constructor
   private readonly fb = inject(FormBuilder);
 
-  protected readonly categories: readonly VehicleCategory[] = [
-    'Gran Turismo',
-    'Deportivo Clásico',
-    'Descapotable Histórico',
-    'Roadster Británico',
-    'Rally Histórico',
-  ];
+  readonly categories = VEHICLE_CATEGORIES;
+  readonly maxYear = 1985;
+  readonly minYear = 1900;
 
-  protected readonly submittedSummary = signal<RegistrationSummary | null>(null);
-  protected readonly attemptedSubmit = signal<boolean>(false);
+  // Estado de la página con signals
+  readonly submitted = signal(false);
+  readonly summary = signal<RegistrationSummary | null>(null);
 
-  protected readonly form = this.fb.nonNullable.group({
-    nombre: ['', [Validators.required, Validators.minLength(2)]],
-    apellidos: ['', [Validators.required, Validators.minLength(2)]],
+  // Definición del formulario y sus validaciones
+  readonly form = this.fb.nonNullable.group({
+    firstName: ['', [Validators.required, Validators.minLength(2)]],
+    lastName: ['', [Validators.required, Validators.minLength(2)]],
     email: ['', [Validators.required, Validators.email]],
-    telefono: ['', [Validators.required, Validators.pattern(/^[0-9+\s-]{9,15}$/)]],
-    marca: ['', [Validators.required, Validators.minLength(2)]],
-    modelo: ['', [Validators.required, Validators.minLength(1)]],
-    anio: [
-      '',
-      [
-        Validators.required,
-        Validators.pattern(/^\d{4}$/),
-        Validators.min(1920),
-        Validators.max(1985),
-      ],
+    phone: ['', [Validators.required, Validators.pattern(/^(\+34\s?)?[6789]\d{8}$/)]],
+    brand: ['', Validators.required],
+    model: ['', Validators.required],
+    year: [
+      null as number | null,
+      [Validators.required, Validators.min(this.minYear), Validators.max(this.maxYear)]
     ],
-    matricula: ['', [Validators.required, Validators.pattern(/^[A-Za-z0-9\s-]{4,12}$/)]],
-    categoria: ['', [Validators.required]],
-    potencia: ['', [Validators.pattern(/^\d{2,4}$/)]],
+    category: ['', Validators.required],
+    plate: ['', [Validators.required, Validators.pattern(/^[A-Za-z0-9\s-]{4,10}$/)]],
+    comments: ['', Validators.maxLength(300)],
+    acceptRules: [false, Validators.requiredTrue]
   });
 
-  protected hasError(controlName: keyof typeof this.form.controls): boolean {
-    const control = this.form.controls[controlName];
-    return control.invalid && (control.touched || this.attemptedSubmit());
+  // Devuelve true si un campo debe mostrar un error concreto.
+  // Solo lo mostramos si el usuario ha tocado el campo o ha intentado enviar.
+  hasError(field: string, error: string): boolean {
+    const control = this.form.get(field);
+    return !!control && control.hasError(error) && (control.touched || this.submitted());
   }
 
-  protected isValid(controlName: keyof typeof this.form.controls): boolean {
-    const control = this.form.controls[controlName];
-    return control.valid && control.dirty && String(control.value).trim() !== '';
+  // Marca el campo en rojo (clase CSS) si es inválido y ya se debe avisar
+  isInvalid(field: string): boolean {
+    const control = this.form.get(field);
+    return !!control && control.invalid && (control.touched || this.submitted());
   }
 
-  protected getErrorMessage(controlName: keyof typeof this.form.controls): string {
-    const control = this.form.controls[controlName];
-    if (!control.errors) {
-      return '';
-    }
-
-    if (control.errors['required']) {
-      return 'Este campo es obligatorio.';
-    }
-    if (control.errors['email']) {
-      return 'Introduzca una dirección de correo electrónico válida.';
-    }
-    if (control.errors['minlength']) {
-      return `Debe contener al menos ${control.errors['minlength'].requiredLength} caracteres.`;
-    }
-    if (control.errors['min'] || control.errors['max']) {
-      return 'El año de fabricación debe estar comprendido entre 1920 y 1985.';
-    }
-    if (control.errors['pattern']) {
-      switch (controlName) {
-        case 'telefono':
-          return 'Introduzca un teléfono numérico válido (entre 9 y 15 dígitos).';
-        case 'anio':
-          return 'Introduzca un año numérico de 4 cifras (ej. 1964).';
-        case 'matricula':
-          return 'Introduzca una matrícula válida (ej. M-4821-B o H-1964-BB).';
-        case 'potencia':
-          return 'Si indica la potencia, utilice únicamente cifras en CV (ej. 185).';
-        default:
-          return 'El formato introducido no es válido.';
-      }
-    }
-
-    return 'Revise el valor introducido.';
-  }
-
-  protected onSubmit(): void {
-    this.attemptedSubmit.set(true);
+  onSubmit() {
+    this.submitted.set(true);
 
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
 
-    const raw = this.form.getRawValue();
-    const randomCode = Math.floor(1000 + Math.random() * 9000);
-    const potenciaText = String(raw.potencia ?? '').trim();
+    const value = this.form.getRawValue();
 
-    this.submittedSummary.set({
-      referenceCode: `CM-2026-${randomCode}`,
-      nombre: String(raw.nombre).trim(),
-      apellidos: String(raw.apellidos).trim(),
-      email: String(raw.email).trim(),
-      telefono: String(raw.telefono).trim(),
-      marca: String(raw.marca).trim(),
-      modelo: String(raw.modelo).trim(),
-      anio: Number(raw.anio),
-      matricula: String(raw.matricula).trim().toUpperCase(),
-      categoria: String(raw.categoria),
-      potencia: potenciaText ? `${potenciaText} CV` : undefined,
+    this.summary.set({
+      reference: 'CM-2026-' + Math.floor(1000 + Math.random() * 9000),
+      fullName: `${value.firstName} ${value.lastName}`,
+      email: value.email,
+      vehicle: `${value.brand} ${value.model} (${value.year})`,
+      category: value.category
     });
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  protected resetForm(): void {
+  newRegistration() {
     this.form.reset();
-    this.attemptedSubmit.set(false);
-    this.submittedSummary.set(null);
+    this.submitted.set(false);
+    this.summary.set(null);
   }
 }

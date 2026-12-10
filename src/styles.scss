@@ -1,11 +1,7 @@
-// ==========================================================================
-// HOJA DE ESTILOS GLOBAL — CLASSIC MOTOR
-// ==========================================================================
-@use 'variables' as *;
-@use 'mixins' as *;
-@use 'utilities';
+// ==============================
+// Estilos globales — Classic Motor
+// ==============================
 
-// Reset moderno ligero y predecible
 *,
 *::before,
 *::after {
@@ -13,79 +9,37 @@
 }
 
 html {
-  font-size: 16px;
   scroll-behavior: smooth;
+}
 
-  @media (prefers-reduced-motion: reduce) {
-    scroll-behavior: auto;
-  }
+// Contorno visible al navegar con teclado (accesibilidad)
+:focus-visible {
+  outline: 2px solid #c9a27c;
+  outline-offset: 3px;
 }
 
 body {
   margin: 0;
-  font-family: $font-sans;
-  font-size: $font-size-base;
-  line-height: $line-height-base;
-  color: $color-charcoal;
-  background-color: $color-warm-white;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
+  font-family: 'Source Sans 3', Arial, sans-serif;
+  color: #0d211b;
+  background-color: #f5f1e8;
 }
 
 h1,
 h2,
-h3,
-h4,
-h5,
-h6 {
+h3 {
   margin: 0;
-  font-family: $font-serif;
-  color: $color-dark-green;
-  font-weight: $font-weight-semibold;
+  font-family: 'Playfair Display', Georgia, serif;
 }
 
 p {
   margin: 0;
 }
 
-ul,
-ol {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-img,
-picture,
-svg {
-  display: block;
-  max-width: 100%;
-}
-
-button,
-input,
-select,
-textarea {
-  font: inherit;
-  color: inherit;
-}
-
 a {
   color: inherit;
 }
 
-// Indicador de foco accesible consistente en toda la aplicación
-:focus-visible {
-  @include focus-ring;
-}
-
-// Respeto a usuarios con preferencia de movimiento reducido
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+img {
+  max-width: 100%;
 }

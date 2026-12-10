@@ -1,304 +1,129 @@
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero">
   <div class="hero__media">
     <img
       class="hero__image"
       src="/images/hero-tossa-vila-vella.jpg"
-      alt="Vista de la Vila Vella amurallada de Tossa de Mar junto al mar Mediterráneo en la Costa Brava"
-      width="1280"
-      height="853"
+      alt="Vila Vella de Tossa de Mar junto al Mediterráneo"
     />
-    <div class="hero__scrim" aria-hidden="true"></div>
+    <div class="hero__scrim"></div>
   </div>
 
-  <div class="container hero__content">
+  <div class="hero__content">
     <div class="hero__plate">
       <span class="hero__kicker">Edición Inaugural · Costa Brava</span>
-      <h1 id="hero-title" class="hero__title">
+
+      <h1 class="hero__title">
         I Rally &amp; Concentración Histórica Classic Motor
       </h1>
+
       <p class="hero__meta">
-        17 de octubre de 2026 &nbsp;·&nbsp; Tossa de Mar — Sant Feliu de Guíxols (GI-682)
+        17 de octubre de 2026 · Tossa de Mar — Sant Feliu de Guíxols
       </p>
+
       <p class="hero__lead">
-        Una cita concebida para automóviles históricos fabricados hasta 1985. Curvas junto al
-        Mediterráneo, paisaje de acantilados y el espíritu atemporal de las grandes rutas costeras europeas.
+        Una cita concebida para automóviles históricos fabricados hasta 1985.
+        Curvas junto al Mediterráneo, paisaje de acantilados y el espíritu
+        atemporal de las grandes rutas costeras europeas.
       </p>
+
       <div class="hero__actions">
-        <app-button variant="leather" size="lg" routerLink="/inscripcion">
+        <a routerLink="/inscripcion" class="btn btn-leather">
           Solicitar inscripción
-        </app-button>
-        <app-button variant="outline-light" size="lg" routerLink="/vehiculos">
+        </a>
+
+        <a routerLink="/vehiculos" class="btn btn-outline">
           Explorar vehículos
-        </app-button>
+        </a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="intro-section" aria-labelledby="intro-title">
-  <div class="container">
-    <div class="intro-section__layout">
-      <div class="intro-section__copy">
-        <span class="section-header__kicker">El espíritu del evento</span>
-        <h2 id="intro-title" class="section-header__title">
-          Tradición automovilística, curvas costeras y horizonte mediterráneo
-        </h2>
-        <hr class="editorial-divider" />
-        <p class="intro-section__text">
-          El <strong>I Rally &amp; Concentración Histórica Classic Motor</strong> nace como un
-          encuentro selecto para coleccionistas, conductores clásicos y entusiastas de la automoción
-          de época. Lejos de las exhibiciones estáticas convencionales, propone una jornada donde
-          la historia mecánica vuelve a rodar frente al mar.
-        </p>
-        <p class="intro-section__text">
-          Con concentración y salida en <strong>Tossa de Mar</strong>, los participantes recorrerán
-          la emblemática carretera costera <strong>GI-682</strong> hasta
-          <strong>Sant Feliu de Guíxols</strong>, enlazando acantilados, pinares mediterráneos y
-          miradores históricos en un ambiente cuidado al detalle.
-        </p>
-      </div>
+<section class="intro">
+  <div class="intro__content">
+    <span class="intro__kicker">Una experiencia clásica</span>
 
-      <dl class="intro-section__stats">
-        @for (item of eventHighlights; track item.label) {
-          <div class="intro-section__stat">
-            <dt class="intro-section__stat-value">{{ item.value }}</dt>
-            <dd class="intro-section__stat-label">{{ item.label }}</dd>
-          </div>
-        }
-      </dl>
-    </div>
+    <h2>El espíritu de la carretera</h2>
+
+    <p>
+      Classic Motor nace para reunir a los amantes del automóvil histórico,
+      recorriendo carreteras emblemáticas y disfrutando de la historia,
+      el diseño y la pasión por la conducción.
+    </p>
   </div>
+
+  <ul class="intro__facts">
+    <li>
+      <strong>17 oct</strong>
+      <span>Fecha · 2026</span>
+    </li>
+    <li>
+      <strong>GI-682</strong>
+      <span>Carretera costera</span>
+    </li>
+    <li>
+      <strong>≤ 1985</strong>
+      <span>Año de fabricación</span>
+    </li>
+    <li>
+      <strong>4</strong>
+      <span>Etapas de ruta</span>
+    </li>
+  </ul>
 </section>
 
-<section class="featured-section" aria-labelledby="featured-title">
-  <div class="container">
-    <div class="featured-section__header">
-      <div class="section-header">
-        <span class="section-header__kicker">Parque cerrado · Selección 2026</span>
-        <h2 id="featured-title" class="section-header__title">Vehículos destacados</h2>
-        <p class="section-header__subtitle">
-          Una muestra de los automóviles históricos inscritos en esta primera edición, desde grandes
-          turismos británicos hasta berlinetas de competición.
-        </p>
-      </div>
+<section class="featured-section">
 
-      <a class="featured-section__more" routerLink="/vehiculos">
-        Ver catálogo completo &rarr;
-      </a>
-    </div>
+  <div class="featured-section__header">
 
-    @if (loading()) {
-      <p class="featured-section__status" role="status">Cargando selección de vehículos...</p>
-    } @else {
-      <div class="featured-section__grid">
-        @for (vehicle of featuredVehicles(); track vehicle.id) {
-          <app-vehicle-card
-            [vehicle]="vehicle"
-            [featured]="true"
-            [showDetailsAction]="false"
-          />
-        }
-      </div>
-    }
-  </div>
-</section>
+    <div class="section-header">
+      <span class="section-header__kicker">
+        Parque cerrado · Selección 2026
+      </span>
 
-<section class="editorial-section" aria-labelledby="editorial-title">
-  <div class="container editorial-section__grid">
-    <figure class="editorial-section__figure">
-      <img
-        class="editorial-section__image"
-        src="/images/editorial-gi682-costa-brava.jpg"
-        alt="Acantilados, pinares y bahía de Tossa de Mar observados desde el trazado costero de la carretera GI-682"
-        loading="lazy"
-        width="1280"
-        height="960"
-      />
-      <figcaption class="editorial-section__caption">
-        Litoral de la Costa Brava y bahía de Tossa de Mar desde el trazado de la GI-682
-      </figcaption>
-    </figure>
-
-    <div class="editorial-section__content">
-      <span class="section-header__kicker">Crónica de ruta</span>
-      <h2 id="editorial-title" class="section-header__title">
-        El placer de conducir junto al mar, curva a curva por la Costa Brava
+      <h2 class="section-header__title">
+        Vehículos destacados
       </h2>
-      <hr class="editorial-divider" />
-      <p class="editorial-section__paragraph">
-        En Classic Motor no prima la velocidad, sino el disfrute sereno de una carretera escénica
-        mítica: sentir el trazo limpio de cada curva sobre el acantilado, abrir las ventanillas al
-        aroma del pino mediterráneo y compartir ruta con automóviles que marcaron una época.
-      </p>
-      <p class="editorial-section__paragraph">
-        Cada equipo recibe su dorsal conmemorativo y el libro de ruta antes de partir de Tossa de
-        Mar, culminando la travesía con una exposición abierta al público y comida de encuentro en
-        Sant Feliu de Guíxols.
-      </p>
-      <div class="editorial-section__actions">
-        <app-button variant="primary" routerLink="/itinerario">
-          Consultar itinerario completo
-        </app-button>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section class="route-preview" aria-labelledby="route-preview-title">
-  <div class="container">
-    <div class="section-header section-header--centered">
-      <span class="section-header__kicker">Presentación del recorrido</span>
-      <h2 id="route-preview-title" class="section-header__title">
-        La ruta costera GI-682 entre Tossa de Mar y Sant Feliu de Guíxols
-      </h2>
       <p class="section-header__subtitle">
-        Un trazado emblemático de acantilados, curvas enlazadas y vistas al Mediterráneo pensado
-        para disfrutar de la conducción clásica sin prisas.
+        Una muestra de los automóviles históricos de esta primera edición,
+        desde grandes turismos británicos hasta berlinetas de competición.
       </p>
     </div>
 
-    <div class="route-preview__grid">
-      @for (stage of routeStages; track stage.code) {
-        <article class="route-preview__card">
-          <div class="route-preview__card-top">
-            <span class="rally-badge rally-badge--dark">{{ stage.code }}</span>
-            <span class="route-preview__distance">{{ stage.distance }}</span>
-          </div>
-          <h3 class="route-preview__card-title">{{ stage.title }}</h3>
-          <p class="route-preview__card-text">{{ stage.description }}</p>
-        </article>
-      }
-    </div>
+    <a class="featured-section__more" routerLink="/vehiculos">
+      Ver catálogo completo →
+    </a>
+
   </div>
+
+  <div class="featured-section__grid">
+
+    @for (vehicle of featuredVehicles; track vehicle.id) {
+      <app-vehicle-card
+        [name]="vehicle.name"
+        [category]="vehicle.category"
+        [description]="vehicle.description"
+        [image]="vehicle.image"
+        [year]="vehicle.year"
+      />
+    }
+
+  </div>
+
 </section>
 
-<section class="meeting-section" aria-labelledby="meeting-title">
-  <div class="container meeting-section__grid">
-    <div class="meeting-section__info">
-      <span class="section-header__kicker">Punto de encuentro y mapa</span>
-      <h2 id="meeting-title" class="section-header__title">
-        Concentración inicial en Tossa de Mar
-      </h2>
-      <hr class="editorial-divider" />
-      <p class="meeting-section__text">
-        La recepción de participantes, exposición matinal y briefing de pilotos tendrán lugar en el
-        entorno del <strong>Passeig del Mar y la Vila Vella de Tossa de Mar</strong>, punto de
-        partida hacia la carretera costera <strong>GI-682</strong> rumbo a Sant Feliu de Guíxols.
-      </p>
-
-      <dl class="meeting-section__details">
-        <div class="meeting-section__detail">
-          <dt>Punto de encuentro</dt>
-          <dd>Passeig del Mar s/n, 17320 Tossa de Mar (Girona)</dd>
-        </div>
-        <div class="meeting-section__detail">
-          <dt>Recepción y exposición</dt>
-          <dd>Sábado 17 de octubre · 09:00 h</dd>
-        </div>
-        <div class="meeting-section__detail">
-          <dt>Coordenadas aproximadas</dt>
-          <dd>41°43'10" N · 2°55'58" E</dd>
-        </div>
-      </dl>
-
-      <app-button variant="outline" routerLink="/itinerario">
-        Ver horarios y puntos de paso
-      </app-button>
-    </div>
-
-    <div class="meeting-section__map-card">
-      <svg
-        class="meeting-section__map"
-        viewBox="0 0 640 420"
-        role="img"
-        aria-labelledby="home-map-title home-map-desc"
-      >
-        <title id="home-map-title">Mapa esquemático de la Costa Brava entre Tossa de Mar y Sant Feliu de Guíxols</title>
-        <desc id="home-map-desc">
-          Representación cartográfica de la carretera costera GI-682 desde Tossa de Mar, pasando por
-          miradores costeros y el entorno de Sant Grau, hasta Sant Feliu de Guíxols.
-        </desc>
-
-        <!-- Tierra interior Costa Brava -->
-        <rect width="640" height="420" fill="#EAE6DC" />
-
-        <!-- Mar Mediterráneo (sureste) -->
-        <path
-          d="M 110 420 C 145 345, 225 275, 315 225 C 395 180, 475 145, 560 90 L 640 55 L 640 420 Z"
-          fill="#D4DFE0"
-          stroke="#9EB4B7"
-          stroke-width="1.5"
-        />
-
-        <!-- Marco editorial -->
-        <rect x="14" y="14" width="612" height="392" fill="none" stroke="#C3A77D" stroke-width="1.5" />
-
-        <!-- Curvas topográficas interiores -->
-        <path d="M25 215 C 95 190, 150 155, 220 105 C 285 60, 345 45, 420 30" fill="none" stroke="#D5CFC2" stroke-width="1.5" />
-        <path d="M35 295 C 100 265, 165 215, 235 160 C 310 100, 385 80, 470 45" fill="none" stroke="#D5CFC2" stroke-width="1.5" />
-
-        <!-- Trazado costero GI-682 -->
-        <path
-          d="M 135 315 C 165 275, 200 255, 240 235 C 275 215, 285 165, 310 145 C 340 122, 380 152, 415 140 C 455 126, 480 112, 510 95"
-          fill="none"
-          stroke="#14352B"
-          stroke-width="4"
-          stroke-dasharray="8 5"
-        />
-
-        <!-- Marcadores -->
-        <circle cx="135" cy="315" r="9" fill="#782E36" stroke="#F7F5F0" stroke-width="2.5" />
-        <circle cx="240" cy="235" r="6" fill="#14352B" stroke="#C3A77D" stroke-width="2" />
-        <circle cx="310" cy="145" r="7" fill="#C3A77D" stroke="#0D211B" stroke-width="2" />
-        <circle cx="415" cy="140" r="6" fill="#14352B" stroke="#C3A77D" stroke-width="2" />
-        <circle cx="510" cy="95" r="9" fill="#782E36" stroke="#F7F5F0" stroke-width="2.5" />
-
-        <!-- Etiquetas -->
-        <text x="150" y="334" fill="#0D211B" font-size="13" font-weight="700" font-family="Georgia, serif">
-          Tossa de Mar (Salida)
-        </text>
-        <text x="252" y="252" fill="#242522" font-size="12" font-weight="600" font-family="sans-serif">
-          Carretera GI-682
-        </text>
-        <text x="208" y="125" fill="#782E36" font-size="12" font-weight="700" font-family="sans-serif">
-          Entorno de Sant Grau
-        </text>
-        <text x="362" y="72" fill="#0D211B" font-size="13" font-weight="700" font-family="Georgia, serif">
-          Sant Feliu de Guíxols (Meta)
-        </text>
-        <text x="442" y="325" fill="#4E6A6D" font-size="14" font-style="italic" font-family="Georgia, serif">
-          Mar Mediterráneo
-        </text>
-
-        <!-- Brújula clásica -->
-        <g transform="translate(60, 62)">
-          <circle cx="0" cy="0" r="20" fill="#F7F5F0" stroke="#C3A77D" stroke-width="1.5" />
-          <path d="M0 -14 L4 0 L0 -4 L-4 0 Z" fill="#782E36" />
-          <path d="M0 14 L4 0 L0 4 L-4 0 Z" fill="#14352B" />
-          <text x="-4" y="-23" fill="#0D211B" font-size="10" font-weight="700">N</text>
-        </g>
-      </svg>
-    </div>
-  </div>
-</section>
-
-<section class="cta-banner" aria-labelledby="cta-final-title">
-  <div class="container cta-banner__inner">
-    <div class="cta-banner__copy">
-      <span class="cta-banner__kicker">Plazas limitadas a 45 dorsales</span>
-      <h2 id="cta-final-title" class="cta-banner__title">
-        Reserve su dorsal para recorrer la Costa Brava
-      </h2>
-      <p class="cta-banner__text">
-        Complete el formulario de inscripción con los datos del equipo y del vehículo histórico.
-        Confirmación sujeta a verificación documental de época.
-      </p>
-    </div>
-
-    <div class="cta-banner__actions">
-      <app-button variant="leather" size="lg" routerLink="/inscripcion">
-        Inscribir vehículo
-      </app-button>
+<section class="cta">
+  <div class="cta__content">
+    <span class="cta__kicker">Plazas limitadas</span>
+    <h2>¿Listo para la salida?</h2>
+    <p>
+      Inscribe tu automóvil histórico y forma parte de la primera edición
+      de Classic Motor en la Costa Brava.
+    </p>
+    <div class="cta__actions">
+      <a routerLink="/inscripcion" class="btn btn-leather">Solicitar inscripción</a>
+      <a routerLink="/itinerario" class="btn btn-outline">Ver el recorrido</a>
     </div>
   </div>
 </section>

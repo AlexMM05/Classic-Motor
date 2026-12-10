@@ -1,87 +1,68 @@
 # Classic Motor — I Rally & Concentración Histórica
 
-Plataforma web oficial del evento ficticio **I Rally & Concentración Histórica Classic Motor**, desarrollada como proyecto académico de **Desarrollo de Interfaces Web (DIW-T1)** del ciclo formativo de **Desarrollo de Aplicaciones Web (DAW)**.
+Aplicación web del evento ficticio **I Rally & Concentración Histórica Classic Motor**: un rally de coches históricos (fabricados hasta 1985) que recorre la Costa Brava entre Tossa de Mar y Sant Feliu de Guíxols.
 
-## Tecnologías utilizadas
+Es un proyecto académico de **Desarrollo de Interfaces Web (DAW)** que he hecho con Angular.
 
-- **Angular 22** con **Standalone Components** exclusivamente (sin `NgModule`).
-- **Angular Router** configurado mediante `provideRouter` y restauración de scroll.
-- **Angular Signals** (`signal()` y `computed()`) para estado local reactivo y filtrado en tiempo real.
-- **Angular Reactive Forms** para validación declarativa del formulario de inscripción.
-- **HTML5 semántico** con `lang="es"` y criterios de accesibilidad (`:focus-visible`, etiquetas asociadas, `aria-live`, cierre modal con `Escape`).
-- **SCSS modular** con tokens centralizados, enfoque **Mobile-First**, **CSS Grid / Flexbox** y metodología **BEM** pura (máximo 3 niveles de anidamiento).
-- **Datos locales en JSON** (`public/data/vehicles.json`) consumidos mediante `HttpClient`.
+## Tecnologías
+
+- **Angular 22** con componentes *standalone*.
+- **Angular Router**: navegación entre páginas, títulos por ruta y redirección de rutas inexistentes.
+- **Signals** (`signal`, `input`, `input.required`) para el estado y la comunicación entre componentes.
+- **Control flow moderno**: `@for`, `@empty`, `@if`, `@else`.
+- **Reactive Forms** con validaciones en el formulario de inscripción.
+- **SCSS** con CSS Grid, Flexbox, pseudo-elementos y *media queries* (diseño responsive).
+
+## Páginas
+
+| Ruta | Página | Contenido |
+|---|---|---|
+| `/` | Inicio | Hero, presentación, datos clave, vehículos destacados y llamada a la acción |
+| `/vehiculos` | Vehículos | Catálogo de 9 vehículos con búsqueda por nombre y filtro por categoría |
+| `/itinerario` | Itinerario | Programa de la jornada en una línea temporal |
+| `/inscripcion` | Inscripción | Formulario validado con resumen final de la solicitud |
+
+## Estructura
+
+```text
+src/app/
+├── data/
+│   └── vehicles.ts          # Datos e interfaz Vehicle compartidos
+├── shared/
+│   ├── header/              # Cabecera con menú responsive
+│   ├── footer/              # Pie de página
+│   └── vehicle-card/        # Tarjeta reutilizable de vehículo
+├── pages/
+│   ├── home/
+│   ├── vehicles/
+│   ├── itinerary/
+│   └── registration/
+├── app.ts / app.html / app.scss
+├── app.config.ts
+└── app.routes.ts
+```
 
 ## Identidad visual
 
-- **Paleta cromática:** British Racing Green (`#14352B`), Verde Oscuro (`#0D211B`), Burdeos (`#782E36`), Cuero (`#C3A77D`), Crema (`#EAE6DC`), Blanco Cálido (`#F7F5F0`), Gris Carbón (`#242522`) y Gris Metálico (`#B8B8B3`).
-- **Tipografías:** *Playfair Display* (títulos editoriales) y *Source Sans 3* (cuerpo, navegación y formularios).
+| Color | Código | Uso |
+|---|---|---|
+| Verde oscuro | `#0d211b` | Fondos principales |
+| Cuero | `#a47750` | Detalles y botones |
+| Blanco cálido | `#f5f1e8` | Fondos claros |
+| Beige | `#eae6dc` | Secciones alternativas |
+| Cuero claro | `#c9a27c` | Textos secundarios |
 
-## Estructura del proyecto
+Tipografías: **Playfair Display** (titulares) y **Source Sans 3** (texto).
 
-```text
-src/
-├── app/
-│   ├── pages/
-│   │   ├── home/           # Página de inicio (/)
-│   │   ├── vehicles/       # Catálogo y filtros con Signals (/vehiculos)
-│   │   ├── itinerary/      # Mapa interactivo y timeline (/itinerario)
-│   │   ├── registration/   # Formulario con validaciones (/inscripcion)
-│   │   └── style-guide/    # Guía de estilo viva (/guia-estilo)
-│   ├── services/
-│   │   └── vehicles.service.ts
-│   ├── shared/
-│   │   ├── components/
-│   │   │   ├── button/
-│   │   │   ├── footer/
-│   │   │   ├── header/
-│   │   │   ├── navbar/
-│   │   │   └── vehicle-card/
-│   │   └── models/
-│   │       └── vehicle.model.ts
-│   ├── app.config.ts
-│   ├── app.routes.ts
-│   └── app.ts
-├── styles/
-│   ├── _variables.scss
-│   ├── _mixins.scss
-│   └── _utilities.scss
-├── styles.scss
-└── index.html
-public/
-├── data/
-│   └── vehicles.json
-├── images/
-└── _redirects
-```
-
-## Puesta en marcha en local
+## Ejecución
 
 ```bash
-# 1. Instalar dependencias
 npm install
-
-# 2. Arrancar servidor de desarrollo
-npm start
-
-# 3. Compilar para producción
-npm run build
-
-# 4. Ejecutar pruebas unitarias
-npm test -- --watch=false
+ng serve -o
 ```
 
-## Despliegue
+La aplicación se abre en `http://localhost:4200`.
 
-El proyecto está preparado como aplicación SPA estática con soporte de rutas en cliente:
+## Nota
 
-- **Vercel:** incluye [vercel.json](vercel.json) con reescritura `/* -> /index.html`. Comando de build: `npm run build`, directorio de salida: `dist/classic-motor/browser`.
-- **Netlify:** incluye [public/_redirects](public/_redirects) (`/* /index.html 200`). Comando de build: `npm run build`, directorio de publicación: `dist/classic-motor/browser`.
-- **GitHub Pages:** ejecutar `npx ng build --base-href=/nombre-del-repositorio/` y publicar el contenido de `dist/classic-motor/browser`.
-
-## Flujo recomendado de commits en Git
-
-```bash
-git add .
-git commit -m "feat: configure angular architecture, design system and layout shell"
-```
+El evento es ficticio, y los horarios del itinerario son orientativos: no son un programa oficial.
