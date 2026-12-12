@@ -8,6 +8,5 @@ import { RouterLink } from '@angular/router';
   styleUrl: './footer.scss',
 })
 export class Footer {
-  // Año actual calculado en TypeScript para no escribirlo a mano
   readonly currentYear = new Date().getFullYear();
 }

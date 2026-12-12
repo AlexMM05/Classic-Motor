@@ -1,5 +1,4 @@
-// Datos compartidos de los vehículos.
-// Así Home y Vehículos usan la misma lista y no hay que duplicarla.
+// lista de coches (la usan home y vehicles)
 
 export interface Vehicle {
   id: number;
@@ -18,7 +17,7 @@ export const VEHICLES: Vehicle[] = [
     name: 'Alfa Romeo Duetto',
     year: 1967,
     category: 'Roadster',
-    description: 'Icono italiano firmado por Pininfarina, con motor bialbero de aluminio y cambio de cinco marchas.',
+    description: 'Descapotable italiano diseñado por Pininfarina. Es uno de los coches más conocidos de los años 60.',
     image: '/images/vehicles/alfa-romeo-duetto-1967.jpg'
   },
   {
@@ -26,7 +25,7 @@ export const VEHICLES: Vehicle[] = [
     name: 'Alpine A110',
     year: 1973,
     category: 'Rally',
-    description: 'Berlineta ligera de fibra de vidrio pensada para dominar los tramos más revirados.',
+    description: 'Pequeño, ligero y con la carrocería de fibra de vidrio. Fue muy rápido en los rallies de los 70.',
     image: '/images/vehicles/alpine-a110-1973.jpg'
   },
   {
@@ -34,7 +33,7 @@ export const VEHICLES: Vehicle[] = [
     name: 'Aston Martin DB5',
     year: 1964,
     category: 'Gran turismo',
-    description: 'Gran turismo artesanal carrozado en aluminio con el sistema Superleggera de Touring.',
+    description: 'Gran turismo británico hecho a mano, famoso por salir en las películas de James Bond.',
     image: '/images/vehicles/aston-martin-db5-1964.jpg'
   },
   {
@@ -42,7 +41,7 @@ export const VEHICLES: Vehicle[] = [
     name: 'Austin-Healey',
     year: 1959,
     category: 'Roadster',
-    description: 'Roadster inglés de seis cilindros en línea, pintura bitono y llantas de radios cromados.',
+    description: 'Descapotable inglés de seis cilindros, con pintura de dos colores y llantas de radios.',
     image: '/images/vehicles/austin-healey-1959.jpg'
   },
   {
@@ -50,7 +49,7 @@ export const VEHICLES: Vehicle[] = [
     name: 'Jaguar E-Type',
     year: 1963,
     category: 'Gran turismo',
-    description: 'Coupé británico de línea aerodinámica con el mítico motor XK de seis cilindros.',
+    description: 'Coupé británico con un diseño muy alargado y motor de seis cilindros en línea.',
     image: '/images/vehicles/jaguar-etype-1963.jpg'
   },
   {
@@ -58,7 +57,7 @@ export const VEHICLES: Vehicle[] = [
     name: 'Lancia Fulvia',
     year: 1972,
     category: 'Rally',
-    description: 'Coupé de tracción delantera con motor V4 estrecho y preparación histórica de competición.',
+    description: 'Coupé italiano con tracción delantera y motor V4. Tuvo mucho éxito en los rallies de principios de los 70.',
     image: '/images/vehicles/lancia-fulvia-1972.jpg'
   },
   {
@@ -66,7 +65,7 @@ export const VEHICLES: Vehicle[] = [
     name: 'Mercedes-Benz 300 SL',
     year: 1957,
     category: 'Deportivo',
-    description: 'Evolución abierta del legendario Alas de Gaviota, con inyección mecánica directa.',
+    description: 'Versión descapotable del famoso Alas de Gaviota, uno de los primeros coches con inyección.',
     image: '/images/vehicles/mercedes-300sl-1957.jpg'
   },
   {
@@ -74,7 +73,7 @@ export const VEHICLES: Vehicle[] = [
     name: 'Porsche 911',
     year: 1965,
     category: 'Deportivo',
-    description: 'Primera generación de batalla corta con motor bóxer de seis cilindros refrigerado por aire.',
+    description: 'Primera generación del 911, con motor bóxer de seis cilindros refrigerado por aire.',
     image: '/images/vehicles/porsche-911-1965.jpg'
   },
   {
@@ -82,7 +81,7 @@ export const VEHICLES: Vehicle[] = [
     name: 'Triumph TR2',
     year: 1955,
     category: 'Roadster',
-    description: 'Deportivo abierto de bajo peso, puertas recortadas y líneas limpias de posguerra.',
+    description: 'Deportivo inglés sencillo y ligero de los años 50, con las puertas muy bajas.',
     image: '/images/vehicles/triumph-tr2-1955.jpg'
   }
 ];

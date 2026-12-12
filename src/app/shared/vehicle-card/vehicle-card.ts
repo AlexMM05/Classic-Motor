@@ -11,6 +11,6 @@ export class VehicleCard {
   description = input.required<string>();
   image = input.required<string>();
 
-  // Input opcional: si no se pasa, vale undefined y no se muestra.
+  // opcional, en home no hace falta
   year = input<number>();
 }

@@ -1,28 +1,26 @@
-// ==============================
+@use 'colores' as *;
+
 // Página completa
-// ==============================
 
 .itinerary-page {
   min-height: 100vh;
-  background-color: #f5f1e8;
-  color: #0d211b;
+  background-color: $crema;
+  color: $verde;
 }
 
-// ==============================
 // Cabecera de la página
-// ==============================
 
 .itinerary-page__header {
   padding: 80px 24px;
-  background-color: #0d211b;
-  color: #f5f1e8;
+  background-color: $verde;
+  color: $crema;
   text-align: center;
 }
 
 .itinerary-page__kicker {
   display: block;
   margin-bottom: 16px;
-  color: #c9a27c;
+  color: $cuero-claro;
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.18em;
@@ -31,20 +29,18 @@
 
 .itinerary-page__header h1 {
   margin: 0 0 20px;
-  color: #f5f1e8;
+  color: $crema;
   font-size: 3rem;
 }
 
 .itinerary-page__header p {
   max-width: 680px;
   margin: 0 auto;
-  color: #eae6dc;
+  color: $beige;
   line-height: 1.7;
 }
 
-// ==============================
 // Sección de etapas
-// ==============================
 
 .itinerary-page__stages {
   max-width: 900px;
@@ -58,9 +54,7 @@
   text-align: center;
 }
 
-// ==============================
 // Línea temporal
-// ==============================
 
 .itinerary-page__timeline {
   position: relative;
@@ -76,12 +70,10 @@
   top: 20px;
   bottom: 20px;
   width: 2px;
-  background-color: #a47750;
+  background-color: $cuero;
 }
 
-// ==============================
 // Tarjeta de etapa
-// ==============================
 
 .stage-card {
   display: grid;
@@ -102,28 +94,28 @@
   display: block;
   width: 16px;
   height: 16px;
-  border: 3px solid #a47750;
+  border: 3px solid $cuero;
   border-radius: 50%;
-  background-color: #f5f1e8;
+  background-color: $crema;
 }
 
 .stage-card__time {
   padding-top: 6px;
-  color: #a47750;
+  color: $cuero;
   font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.5rem;
 }
 
 .stage-card__content {
   padding: 24px;
-  border-left: 3px solid #a47750;
-  background-color: #eae6dc;
+  border-left: 3px solid $cuero;
+  background-color: $beige;
 }
 
 .stage-card__location {
   display: block;
   margin-bottom: 8px;
-  color: #a47750;
+  color: $cuero;
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -140,13 +132,11 @@
   line-height: 1.6;
 }
 
-// ==============================
 // Nota y enlace final
-// ==============================
 
 .itinerary-page__note {
   margin-top: 40px;
-  color: #a47750;
+  color: $cuero;
   font-size: 0.9rem;
   font-style: italic;
   text-align: center;
@@ -160,8 +150,8 @@
 .itinerary-page__cta a {
   display: inline-block;
   padding: 14px 28px;
-  background-color: #a47750;
-  color: #f5f1e8;
+  background-color: $cuero;
+  color: $crema;
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -171,12 +161,10 @@
 }
 
 .itinerary-page__cta a:hover {
-  background-color: #0d211b;
+  background-color: $verde;
 }
 
-// ==============================
 // Responsive (móviles)
-// ==============================
 
 @media (max-width: 600px) {
 

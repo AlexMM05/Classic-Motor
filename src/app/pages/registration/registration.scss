@@ -1,18 +1,18 @@
-// ==============================
+@use 'colores' as *;
+
 // Cabecera
-// ==============================
 
 .registration-page__header {
   padding: 80px 24px;
-  background-color: #0d211b;
-  color: #f5f1e8;
+  background-color: $verde;
+  color: $crema;
   text-align: center;
 }
 
 .registration-page__kicker {
   display: block;
   margin-bottom: 16px;
-  color: #c9a27c;
+  color: $cuero-claro;
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.18em;
@@ -21,14 +21,14 @@
 
 .registration-page__header h1 {
   margin-bottom: 20px;
-  color: #f5f1e8;
+  color: $crema;
   font-size: 3rem;
 }
 
 .registration-page__header p {
   max-width: 640px;
   margin: 0 auto;
-  color: #eae6dc;
+  color: $beige;
   line-height: 1.7;
 }
 
@@ -38,9 +38,7 @@
   padding: 64px 24px 96px;
 }
 
-// ==============================
 // Distribución: formulario + lateral
-// ==============================
 
 .registration-layout {
   display: grid;
@@ -49,9 +47,7 @@
   align-items: start;
 }
 
-// ==============================
 // Formulario
-// ==============================
 
 .registration-form fieldset {
   margin: 0 0 32px;
@@ -63,7 +59,7 @@
   width: 100%;
   margin-bottom: 24px;
   padding-bottom: 12px;
-  border-bottom: 2px solid #a47750;
+  border-bottom: 2px solid $cuero;
   font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.6rem;
 }
@@ -95,7 +91,7 @@
 .form-field textarea {
   width: 100%;
   padding: 12px 14px;
-  border: 1px solid #c9a27c;
+  border: 1px solid $cuero-claro;
   background-color: #ffffff;
   font-size: 1rem;
   transition: border-color 0.2s, box-shadow 0.2s;
@@ -109,7 +105,7 @@
 .form-field select:focus,
 .form-field textarea:focus {
   outline: none;
-  border-color: #a47750;
+  border-color: $cuero;
   box-shadow: 0 0 0 3px rgba(164, 119, 80, 0.25);
 }
 
@@ -126,7 +122,7 @@
 
 .form-hint {
   align-self: flex-end;
-  color: #a47750;
+  color: $cuero;
   font-size: 0.8rem;
 }
 
@@ -141,7 +137,7 @@
   width: 18px;
   height: 18px;
   margin-top: 3px;
-  accent-color: #a47750;
+  accent-color: $cuero;
 }
 
 .form-check label {
@@ -160,9 +156,7 @@
   margin-top: 32px;
 }
 
-// ==============================
 // Botones
-// ==============================
 
 .btn {
   display: inline-block;
@@ -178,36 +172,34 @@
 }
 
 .btn-leather {
-  background-color: #a47750;
-  border-color: #a47750;
-  color: #f5f1e8;
+  background-color: $cuero;
+  border-color: $cuero;
+  color: $crema;
 }
 
 .btn-leather:hover {
-  background-color: #0d211b;
-  border-color: #0d211b;
+  background-color: $verde;
+  border-color: $verde;
 }
 
 .btn-outline-dark {
-  border-color: #0d211b;
-  color: #0d211b;
+  border-color: $verde;
+  color: $verde;
 }
 
 .btn-outline-dark:hover {
-  background-color: #0d211b;
-  color: #f5f1e8;
+  background-color: $verde;
+  color: $crema;
 }
 
-// ==============================
 // Lateral informativo
-// ==============================
 
 .registration-info {
   position: sticky;
   top: 24px;
   padding: 32px;
-  background-color: #eae6dc;
-  border-top: 3px solid #a47750;
+  background-color: $beige;
+  border-top: 3px solid $cuero;
 }
 
 .registration-info h2 {
@@ -227,32 +219,30 @@
 }
 
 .registration-info a {
-  color: #a47750;
+  color: $cuero;
   font-weight: 600;
   text-decoration: none;
 }
 
 .registration-info a:hover {
-  color: #0d211b;
+  color: $verde;
 }
 
-// ==============================
 // Mensaje de éxito
-// ==============================
 
 .registration-success {
   max-width: 720px;
   margin: 0 auto;
   padding: 48px;
-  background-color: #eae6dc;
-  border-top: 4px solid #a47750;
+  background-color: $beige;
+  border-top: 4px solid $cuero;
   text-align: center;
 }
 
 .registration-success__kicker {
   display: block;
   margin-bottom: 12px;
-  color: #a47750;
+  color: $cuero;
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.18em;
@@ -277,12 +267,12 @@
 
 .registration-success__data div {
   padding: 16px;
-  background-color: #f5f1e8;
+  background-color: $crema;
 }
 
 .registration-success__data dt {
   margin-bottom: 6px;
-  color: #a47750;
+  color: $cuero;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -301,9 +291,7 @@
   gap: 16px;
 }
 
-// ==============================
 // Responsive
-// ==============================
 
 @media (max-width: 900px) {
   .registration-layout {

@@ -11,6 +11,6 @@ export const routes: Routes = [
   { path: 'itinerario', component: Itinerary, title: 'Itinerario | Classic Motor' },
   { path: 'inscripcion', component: Registration, title: 'Inscripción | Classic Motor' },
 
-  // Cualquier ruta que no exista vuelve a la página de inicio
+  // si la ruta no existe, vuelve al inicio
   { path: '**', redirectTo: '' }
 ];

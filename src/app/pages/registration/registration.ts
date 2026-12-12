@@ -3,7 +3,6 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { VEHICLE_CATEGORIES } from '../../data/vehicles';
 
-// Datos que mostramos en el resumen tras enviar la inscripción
 interface RegistrationSummary {
   reference: string;
   fullName: string;
@@ -19,18 +18,15 @@ interface RegistrationSummary {
   styleUrl: './registration.scss',
 })
 export class Registration {
-  // inject() obtiene el FormBuilder sin necesidad de constructor
   private readonly fb = inject(FormBuilder);
 
   readonly categories = VEHICLE_CATEGORIES;
   readonly maxYear = 1985;
   readonly minYear = 1900;
 
-  // Estado de la página con signals
   readonly submitted = signal(false);
   readonly summary = signal<RegistrationSummary | null>(null);
 
-  // Definición del formulario y sus validaciones
   readonly form = this.fb.nonNullable.group({
     firstName: ['', [Validators.required, Validators.minLength(2)]],
     lastName: ['', [Validators.required, Validators.minLength(2)]],
@@ -48,14 +44,12 @@ export class Registration {
     acceptRules: [false, Validators.requiredTrue]
   });
 
-  // Devuelve true si un campo debe mostrar un error concreto.
-  // Solo lo mostramos si el usuario ha tocado el campo o ha intentado enviar.
+  // el error solo sale si el campo se ha tocado o se ha intentado enviar
   hasError(field: string, error: string): boolean {
     const control = this.form.get(field);
     return !!control && control.hasError(error) && (control.touched || this.submitted());
   }
 
-  // Marca el campo en rojo (clase CSS) si es inválido y ya se debe avisar
   isInvalid(field: string): boolean {
     const control = this.form.get(field);
     return !!control && control.invalid && (control.touched || this.submitted());

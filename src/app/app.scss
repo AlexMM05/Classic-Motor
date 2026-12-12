@@ -1,5 +1,4 @@
-// El componente raíz ocupa toda la altura de la ventana
-// y empuja el footer hacia abajo aunque una página tenga poco contenido.
+// para que el footer se quede abajo aunque la página sea corta
 :host {
   display: flex;
   flex-direction: column;

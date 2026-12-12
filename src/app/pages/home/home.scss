@@ -1,6 +1,6 @@
-// ==============================
+@use 'colores' as *;
+
 // Hero
-// ==============================
 
 .hero {
   position: relative;
@@ -44,13 +44,13 @@
 
 .hero__plate {
   max-width: 640px;
-  color: #f5f1e8;
+  color: $crema;
 }
 
 .hero__kicker {
   display: block;
   margin-bottom: 16px;
-  color: #c9a27c;
+  color: $cuero-claro;
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.18em;
@@ -59,20 +59,20 @@
 
 .hero__title {
   margin-bottom: 20px;
-  color: #f5f1e8;
+  color: $crema;
   font-size: 3.2rem;
   line-height: 1.1;
 }
 
 .hero__meta {
   margin-bottom: 20px;
-  color: #c9a27c;
+  color: $cuero-claro;
   font-weight: 600;
 }
 
 .hero__lead {
   margin-bottom: 32px;
-  color: #eae6dc;
+  color: $beige;
   font-size: 1.1rem;
   line-height: 1.7;
 }
@@ -83,9 +83,7 @@
   gap: 16px;
 }
 
-// ==============================
 // Botones
-// ==============================
 
 .btn {
   display: inline-block;
@@ -100,33 +98,31 @@
 }
 
 .btn-leather {
-  background-color: #a47750;
-  border-color: #a47750;
-  color: #f5f1e8;
+  background-color: $cuero;
+  border-color: $cuero;
+  color: $crema;
 }
 
 .btn-leather:hover {
-  background-color: #c9a27c;
-  border-color: #c9a27c;
+  background-color: $cuero-claro;
+  border-color: $cuero-claro;
 }
 
 .btn-outline {
-  border-color: #f5f1e8;
-  color: #f5f1e8;
+  border-color: $crema;
+  color: $crema;
 }
 
 .btn-outline:hover {
-  background-color: #f5f1e8;
-  color: #0d211b;
+  background-color: $crema;
+  color: $verde;
 }
 
-// ==============================
 // Intro
-// ==============================
 
 .intro {
   padding: 96px 24px;
-  background-color: #eae6dc;
+  background-color: $beige;
   text-align: center;
 }
 
@@ -138,7 +134,7 @@
 .intro__kicker {
   display: block;
   margin-bottom: 16px;
-  color: #a47750;
+  color: $cuero;
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.18em;
@@ -170,31 +166,29 @@
   flex-direction: column;
   gap: 6px;
   padding: 24px 12px;
-  border-top: 2px solid #a47750;
+  border-top: 2px solid $cuero;
 }
 
 .intro__facts strong {
   font-family: 'Playfair Display', Georgia, serif;
   font-size: 2rem;
-  color: #0d211b;
+  color: $verde;
 }
 
 .intro__facts span {
-  color: #a47750;
+  color: $cuero;
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
-// ==============================
 // Llamada a la acción final
-// ==============================
 
 .cta {
   padding: 96px 24px;
-  background-color: #0d211b;
-  color: #f5f1e8;
+  background-color: $verde;
+  color: $crema;
   text-align: center;
 }
 
@@ -206,7 +200,7 @@
 .cta__kicker {
   display: block;
   margin-bottom: 16px;
-  color: #c9a27c;
+  color: $cuero-claro;
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.18em;
@@ -215,13 +209,13 @@
 
 .cta h2 {
   margin-bottom: 20px;
-  color: #f5f1e8;
+  color: $crema;
   font-size: 2.4rem;
 }
 
 .cta p {
   margin-bottom: 32px;
-  color: #eae6dc;
+  color: $beige;
   line-height: 1.7;
 }
 
@@ -232,9 +226,7 @@
   gap: 16px;
 }
 
-// ==============================
 // Vehículos destacados
-// ==============================
 
 .featured-section {
   max-width: 1200px;
@@ -257,7 +249,7 @@
 .section-header__kicker {
   display: block;
   margin-bottom: 12px;
-  color: #a47750;
+  color: $cuero;
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.18em;
@@ -274,14 +266,14 @@
 }
 
 .featured-section__more {
-  color: #a47750;
+  color: $cuero;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
 }
 
 .featured-section__more:hover {
-  color: #0d211b;
+  color: $verde;
 }
 
 .featured-section__grid {
@@ -290,9 +282,7 @@
   gap: 32px;
 }
 
-// ==============================
 // Responsive
-// ==============================
 
 @media (max-width: 900px) {
   .intro__facts {

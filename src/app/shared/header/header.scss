@@ -1,10 +1,12 @@
+@use 'colores' as *;
+
 header {
   position: sticky;
   top: 0;
   z-index: 10;
-  background-color: #0d211b;
-  color: #f5f1e8;
-  border-bottom: 2px solid #a47750;
+  background-color: $verde;
+  color: $crema;
+  border-bottom: 2px solid $cuero;
 }
 
 .header-container {
@@ -17,9 +19,7 @@ header {
   padding: 20px 24px;
 }
 
-// ==============================
 // Logo
-// ==============================
 
 .logo {
   display: flex;
@@ -33,20 +33,18 @@ header {
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: 0.04em;
-  color: #f5f1e8;
+  color: $crema;
 }
 
 .logo__subtitle {
   margin-top: 4px;
-  color: #c9a27c;
+  color: $cuero-claro;
   font-size: 0.85rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
 }
 
-// ==============================
 // Navegación
-// ==============================
 
 nav {
   display: flex;
@@ -54,7 +52,7 @@ nav {
 }
 
 nav a {
-  color: #f5f1e8;
+  color: $crema;
   text-decoration: none;
   font-weight: 600;
   letter-spacing: 0.05em;
@@ -64,17 +62,15 @@ nav a {
 }
 
 nav a:hover {
-  color: #c9a27c;
+  color: $cuero-claro;
 }
 
 nav a.active {
-  color: #c9a27c;
-  border-bottom-color: #a47750;
+  color: $cuero-claro;
+  border-bottom-color: $cuero;
 }
 
-// ==============================
 // Botón hamburguesa (solo móvil)
-// ==============================
 
 .menu-toggle {
   display: none;
@@ -84,7 +80,7 @@ nav a.active {
   width: 44px;
   height: 44px;
   padding: 10px;
-  border: 1px solid #a47750;
+  border: 1px solid $cuero;
   background: transparent;
   cursor: pointer;
 }
@@ -92,11 +88,11 @@ nav a.active {
 .menu-toggle span {
   display: block;
   height: 2px;
-  background-color: #f5f1e8;
+  background-color: $crema;
   transition: transform 0.25s, opacity 0.25s;
 }
 
-// Las tres rayas se convierten en una X
+// las rayas forman una X
 .menu-toggle.open span:nth-child(1) {
   transform: translateY(8px) rotate(45deg);
 }
@@ -109,9 +105,7 @@ nav a.active {
   transform: translateY(-8px) rotate(-45deg);
 }
 
-// ==============================
 // Responsive
-// ==============================
 
 @media (max-width: 1000px) {
   .logo__title {

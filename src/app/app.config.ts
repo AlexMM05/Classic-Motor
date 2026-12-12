@@ -8,7 +8,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(
       routes,
-      // Al cambiar de página, la vista vuelve arriba del todo
+      // para que al cambiar de página empiece arriba
       withInMemoryScrolling({ scrollPositionRestoration: 'top' })
     )
   ]

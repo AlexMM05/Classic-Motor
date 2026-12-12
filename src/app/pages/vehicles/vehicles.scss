@@ -1,18 +1,18 @@
-// ==============================
+@use 'colores' as *;
+
 // Cabecera
-// ==============================
 
 .vehicles-page__header {
   padding: 80px 24px;
-  background-color: #0d211b;
-  color: #f5f1e8;
+  background-color: $verde;
+  color: $crema;
   text-align: center;
 }
 
 .vehicles-page__kicker {
   display: block;
   margin-bottom: 16px;
-  color: #c9a27c;
+  color: $cuero-claro;
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.18em;
@@ -21,20 +21,18 @@
 
 .vehicles-page__header h1 {
   margin-bottom: 20px;
-  color: #f5f1e8;
+  color: $crema;
   font-size: 3rem;
 }
 
 .vehicles-page__header p {
   max-width: 640px;
   margin: 0 auto;
-  color: #eae6dc;
+  color: $beige;
   line-height: 1.7;
 }
 
-// ==============================
 // Cuerpo
-// ==============================
 
 .vehicles-page__body {
   max-width: 1200px;
@@ -51,7 +49,7 @@
   margin-bottom: 24px;
 }
 
-// Etiqueta solo visible para lectores de pantalla
+// label oculto (solo para lectores de pantalla)
 .vehicles-page__search-label {
   position: absolute;
   width: 1px;
@@ -65,13 +63,13 @@
   width: 100%;
   max-width: 340px;
   padding: 12px 16px;
-  border: 1px solid #c9a27c;
+  border: 1px solid $cuero-claro;
   background-color: #ffffff;
   font-size: 1rem;
 }
 
 .vehicles-page__search:focus {
-  outline: 2px solid #a47750;
+  outline: 2px solid $cuero;
 }
 
 .vehicles-page__filters {
@@ -83,9 +81,9 @@
 .vehicles-page__filters button,
 .vehicles-page__empty button {
   padding: 10px 18px;
-  border: 1px solid #a47750;
+  border: 1px solid $cuero;
   background-color: transparent;
-  color: #0d211b;
+  color: $verde;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.2s, color 0.2s;
@@ -93,17 +91,17 @@
 
 .vehicles-page__filters button:hover,
 .vehicles-page__empty button:hover {
-  background-color: #eae6dc;
+  background-color: $beige;
 }
 
 .vehicles-page__filters button.active {
-  background-color: #a47750;
-  color: #f5f1e8;
+  background-color: $cuero;
+  color: $crema;
 }
 
 .vehicles-page__count {
   margin-bottom: 32px;
-  color: #a47750;
+  color: $cuero;
   font-weight: 600;
 }
 
@@ -121,7 +119,7 @@
   gap: 20px;
   padding: 48px;
   text-align: center;
-  background-color: #eae6dc;
+  background-color: $beige;
 }
 
 .vehicles-page__cta {
@@ -132,8 +130,8 @@
   gap: 16px;
   margin-top: 64px;
   padding: 32px;
-  background-color: #0d211b;
-  color: #f5f1e8;
+  background-color: $verde;
+  color: $crema;
 }
 
 .vehicles-page__cta p {
@@ -142,18 +140,16 @@
 }
 
 .vehicles-page__cta a {
-  color: #c9a27c;
+  color: $cuero-claro;
   font-weight: 600;
   text-decoration: none;
 }
 
 .vehicles-page__cta a:hover {
-  color: #f5f1e8;
+  color: $crema;
 }
 
-// ==============================
 // Responsive
-// ==============================
 
 @media (max-width: 900px) {
   .vehicles-page__grid {

@@ -1,7 +1,9 @@
+@use 'colores' as *;
+
 .footer {
-  background-color: #0d211b;
-  color: #eae6dc;
-  border-top: 2px solid #a47750;
+  background-color: $verde;
+  color: $beige;
+  border-top: 2px solid $cuero;
 }
 
 .footer__container {
@@ -15,14 +17,14 @@
 
 .footer__logo {
   margin-bottom: 8px;
-  color: #f5f1e8;
+  color: $crema;
   font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.8rem;
   letter-spacing: 0.04em;
 }
 
 .footer__tagline {
-  color: #c9a27c;
+  color: $cuero-claro;
   font-size: 0.85rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -35,13 +37,13 @@
 }
 
 .footer__nav a {
-  color: #eae6dc;
+  color: $beige;
   text-decoration: none;
   transition: color 0.2s;
 }
 
 .footer__nav a:hover {
-  color: #c9a27c;
+  color: $cuero-claro;
 }
 
 .footer__event p {
@@ -52,7 +54,7 @@
 .footer__legal {
   padding: 20px 24px;
   border-top: 1px solid rgba(201, 162, 124, 0.3);
-  color: #c9a27c;
+  color: $cuero-claro;
   font-size: 0.8rem;
   text-align: center;
 }

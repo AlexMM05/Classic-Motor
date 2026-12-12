@@ -1,6 +1,6 @@
-// ==============================
-// Estilos globales — Classic Motor
-// ==============================
+@use 'colores' as *;
+
+// Estilos generales
 
 *,
 *::before,
@@ -12,17 +12,17 @@ html {
   scroll-behavior: smooth;
 }
 
-// Contorno visible al navegar con teclado (accesibilidad)
+// borde al navegar con el teclado
 :focus-visible {
-  outline: 2px solid #c9a27c;
+  outline: 2px solid $cuero-claro;
   outline-offset: 3px;
 }
 
 body {
   margin: 0;
   font-family: 'Source Sans 3', Arial, sans-serif;
-  color: #0d211b;
-  background-color: #f5f1e8;
+  color: $verde;
+  background-color: $crema;
 }
 
 h1,

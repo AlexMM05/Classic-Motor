@@ -8,7 +8,6 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   templateUrl: './header.html',
 })
 export class Header {
-  // Indica si el menú está desplegado en móviles
   readonly menuOpen = signal(false);
 
   toggleMenu() {
