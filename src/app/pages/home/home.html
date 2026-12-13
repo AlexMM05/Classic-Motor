@@ -99,7 +99,7 @@
 
   <div class="featured-section__grid">
 
-    @for (vehicle of featuredVehicles; track vehicle.id) {
+    @for (vehicle of featuredVehicles(); track vehicle.id) {
       <app-vehicle-card
         [name]="vehicle.name"
         [category]="vehicle.category"

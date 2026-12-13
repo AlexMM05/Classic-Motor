@@ -29,8 +29,8 @@
         @for (category of categories; track category) {
           <button
             type="button"
-            [class.active]="selectedCategory === category"
-            [attr.aria-pressed]="selectedCategory === category"
+            [class.active]="selectedCategory() === category"
+            [attr.aria-pressed]="selectedCategory() === category"
             (click)="filterByCategory(category)"
           >
             {{ category }}
@@ -41,12 +41,12 @@
     </div>
 
     <p class="vehicles-page__count" aria-live="polite">
-      {{ filteredVehicles.length }}
-      {{ filteredVehicles.length === 1 ? 'vehículo encontrado' : 'vehículos encontrados' }}
+      {{ filteredVehicles().length }}
+      {{ filteredVehicles().length === 1 ? 'vehículo encontrado' : 'vehículos encontrados' }}
     </p>
 
     <div class="vehicles-page__grid">
-      @for (vehicle of filteredVehicles; track vehicle.id) {
+      @for (vehicle of filteredVehicles(); track vehicle.id) {
         <app-vehicle-card
           [name]="vehicle.name"
           [category]="vehicle.category"

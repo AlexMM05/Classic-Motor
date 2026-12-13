@@ -162,12 +162,12 @@
 
               <div class="form-field">
                 <label for="plate">Matrícula *</label>
-                <input id="plate" type="text" formControlName="plate" placeholder="GI-1234-B"
+                <input id="plate" type="text" formControlName="plate" placeholder="1234 BCD"
                        [class.invalid]="isInvalid('plate')" />
                 @if (hasError('plate', 'required')) {
                   <small class="form-error">La matrícula es obligatoria.</small>
                 } @else if (hasError('plate', 'pattern')) {
-                  <small class="form-error">Entre 4 y 10 letras, números o guiones.</small>
+                  <small class="form-error">Usa el formato español: 4 números y 3 consonantes (por ejemplo, 1234 BCD).</small>
                 }
               </div>
             </div>

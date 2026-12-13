@@ -1,0 +1,99 @@
+<section class="style-guide">
+
+  <header class="style-guide__header">
+    <span class="style-guide__kicker">Diseño</span>
+    <h1>Guía de estilo</h1>
+    <p>Colores, tipografías y componentes que se usan en toda la web.</p>
+  </header>
+
+  <div class="style-guide__body">
+
+    <!-- Colores -->
+    <section class="style-guide__section">
+      <h2>Colores</h2>
+
+      <div class="style-guide__colors">
+        @for (color of colors; track color.variable) {
+          <article class="color-swatch">
+            <div class="color-swatch__sample" [style.background-color]="color.hex"></div>
+            <div class="color-swatch__info">
+              <h3>{{ color.name }}</h3>
+              <code>{{ color.variable }}</code>
+              <code>{{ color.hex }}</code>
+              <p>{{ color.use }}</p>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+
+    <!-- Tipografía -->
+    <section class="style-guide__section">
+      <h2>Tipografía</h2>
+
+      <div class="style-guide__type">
+        <p class="style-guide__label">Playfair Display (títulos)</p>
+        <h1>Título principal</h1>
+        <h2>Título de sección</h2>
+        <h3>Título de tarjeta</h3>
+
+        <p class="style-guide__label">Source Sans 3 (texto)</p>
+        <p>
+          Texto normal de párrafo. Se usa para descripciones, formularios
+          y el resto del contenido de la web.
+        </p>
+        <span class="style-guide__kicker-sample">Antetítulo de sección</span>
+      </div>
+    </section>
+
+    <!-- Botones -->
+    <section class="style-guide__section">
+      <h2>Botones</h2>
+
+      <div class="style-guide__row">
+        <button type="button" class="btn btn-leather">Botón principal</button>
+        <button type="button" class="btn btn-outline-dark">Botón secundario</button>
+      </div>
+
+      <div class="style-guide__row style-guide__row--dark">
+        <button type="button" class="btn btn-leather">Botón principal</button>
+        <button type="button" class="btn btn-outline">Botón sobre fondo oscuro</button>
+      </div>
+    </section>
+
+    <!-- Componentes -->
+    <section class="style-guide__section">
+      <h2>Tarjeta de vehículo</h2>
+
+      <div class="style-guide__card">
+        <app-vehicle-card
+          name="Jaguar E-Type"
+          category="Gran turismo"
+          description="Ejemplo del componente VehicleCard con todos sus inputs."
+          image="/images/vehicles/jaguar-etype-1963.jpg"
+          [year]="1963"
+        />
+      </div>
+    </section>
+
+    <!-- Formulario -->
+    <section class="style-guide__section">
+      <h2>Campos de formulario</h2>
+
+      <div class="style-guide__form">
+        <div class="form-field">
+          <label for="demo-ok">Campo normal</label>
+          <input id="demo-ok" type="text" placeholder="Escribe algo..." />
+        </div>
+
+        <div class="form-field">
+          <label for="demo-error">Campo con error</label>
+          <input id="demo-error" type="text" class="invalid" value="12AB" />
+          <small class="form-error">Usa el formato español: 4 números y 3 consonantes.</small>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+</section>

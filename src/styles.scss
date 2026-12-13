@@ -43,3 +43,49 @@ a {
 img {
   max-width: 100%;
 }
+
+// Botones (se usan en varias páginas)
+
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  border: 2px solid transparent;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn-leather {
+  background-color: $cuero;
+  border-color: $cuero;
+  color: $crema;
+}
+
+.btn-leather:hover {
+  background-color: $cuero-claro;
+  border-color: $cuero-claro;
+}
+
+.btn-outline {
+  border-color: $crema;
+  color: $crema;
+}
+
+.btn-outline:hover {
+  background-color: $crema;
+  color: $verde;
+}
+
+.btn-outline-dark {
+  border-color: $verde;
+  color: $verde;
+}
+
+.btn-outline-dark:hover {
+  background-color: $verde;
+  color: $crema;
+}

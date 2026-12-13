@@ -1,4 +1,5 @@
 @use 'colores' as *;
+@use 'breakpoints' as *;
 
 // Cabecera
 
@@ -151,13 +152,13 @@
 
 // Responsive
 
-@media (max-width: 900px) {
+@media (max-width: $tablet) {
   .vehicles-page__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: $movil) {
   .vehicles-page__header {
     padding: 56px 20px;
   }

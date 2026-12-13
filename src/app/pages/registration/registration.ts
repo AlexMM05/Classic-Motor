@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { VEHICLE_CATEGORIES } from '../../data/vehicles';
+import { VEHICLE_CATEGORIES } from '../../models/vehicle';
 
 interface RegistrationSummary {
   reference: string;
@@ -39,7 +39,8 @@ export class Registration {
       [Validators.required, Validators.min(this.minYear), Validators.max(this.maxYear)]
     ],
     category: ['', Validators.required],
-    plate: ['', [Validators.required, Validators.pattern(/^[A-Za-z0-9\s-]{4,10}$/)]],
+    // matrícula española actual: 4 números y 3 consonantes (sin vocales, Ñ ni Q)
+    plate: ['', [Validators.required, Validators.pattern(/^\d{4}[\s-]?[BCDFGHJKLMNPRSTVWXYZ]{3}$/i)]],
     comments: ['', Validators.maxLength(300)],
     acceptRules: [false, Validators.requiredTrue]
   });

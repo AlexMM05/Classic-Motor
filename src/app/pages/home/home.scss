@@ -1,4 +1,5 @@
 @use 'colores' as *;
+@use 'breakpoints' as *;
 
 // Hero
 
@@ -81,41 +82,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
-}
-
-// Botones
-
-.btn {
-  display: inline-block;
-  padding: 14px 28px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-decoration: none;
-  text-transform: uppercase;
-  font-size: 0.85rem;
-  border: 2px solid transparent;
-  transition: background-color 0.2s, color 0.2s;
-}
-
-.btn-leather {
-  background-color: $cuero;
-  border-color: $cuero;
-  color: $crema;
-}
-
-.btn-leather:hover {
-  background-color: $cuero-claro;
-  border-color: $cuero-claro;
-}
-
-.btn-outline {
-  border-color: $crema;
-  color: $crema;
-}
-
-.btn-outline:hover {
-  background-color: $crema;
-  color: $verde;
 }
 
 // Intro
@@ -284,7 +250,7 @@
 
 // Responsive
 
-@media (max-width: 900px) {
+@media (max-width: $tablet) {
   .intro__facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -294,7 +260,7 @@
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: $movil) {
   .hero {
     min-height: 75vh;
   }

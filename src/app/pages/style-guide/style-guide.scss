@@ -1,0 +1,208 @@
+@use 'colores' as *;
+@use 'breakpoints' as *;
+
+// Cabecera
+
+.style-guide__header {
+  padding: 80px 24px;
+  background-color: $verde;
+  color: $crema;
+  text-align: center;
+}
+
+.style-guide__kicker {
+  display: block;
+  margin-bottom: 16px;
+  color: $cuero-claro;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.style-guide__header h1 {
+  margin-bottom: 20px;
+  color: $crema;
+  font-size: 3rem;
+}
+
+.style-guide__header p {
+  color: $beige;
+}
+
+// Cuerpo
+
+.style-guide__body {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 64px 24px 96px;
+}
+
+.style-guide__section {
+  margin-bottom: 64px;
+}
+
+.style-guide__section > h2 {
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid $cuero;
+  font-size: 1.8rem;
+}
+
+// Colores
+
+.style-guide__colors {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.color-swatch {
+  background-color: #ffffff;
+  box-shadow: 0 2px 10px rgba(13, 33, 27, 0.08);
+}
+
+.color-swatch__sample {
+  height: 110px;
+  border-bottom: 1px solid $beige;
+}
+
+.color-swatch__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+}
+
+.color-swatch__info h3 {
+  font-size: 1.2rem;
+}
+
+.color-swatch__info code {
+  color: $cuero;
+  font-size: 0.85rem;
+}
+
+.color-swatch__info p {
+  margin-top: 6px;
+  font-size: 0.9rem;
+}
+
+// Tipografía
+
+.style-guide__type {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.style-guide__type h1 {
+  font-size: 3rem;
+}
+
+.style-guide__type h2 {
+  font-size: 2.2rem;
+}
+
+.style-guide__type h3 {
+  font-size: 1.6rem;
+}
+
+.style-guide__type p {
+  max-width: 640px;
+  line-height: 1.7;
+}
+
+.style-guide__label {
+  margin-top: 16px;
+  color: $cuero;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.style-guide__kicker-sample {
+  color: $cuero;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+// Botones
+
+.style-guide__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding: 24px;
+  background-color: $beige;
+}
+
+.style-guide__row--dark {
+  background-color: $verde;
+}
+
+// Tarjeta
+
+.style-guide__card {
+  max-width: 380px;
+}
+
+// Formulario (mismo aspecto que en la inscripción)
+
+.style-guide__form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 720px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.form-field input {
+  padding: 12px 14px;
+  border: 1px solid $cuero-claro;
+  background-color: #ffffff;
+  font-size: 1rem;
+}
+
+.form-field .invalid {
+  border-color: #9b2c2c;
+  background-color: #fdf5f5;
+}
+
+.form-error {
+  color: #9b2c2c;
+  font-size: 0.85rem;
+}
+
+// Responsive
+
+@media (max-width: $tablet) {
+  .style-guide__colors {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: $movil) {
+  .style-guide__header h1 {
+    font-size: 2.2rem;
+  }
+
+  .style-guide__colors,
+  .style-guide__form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
