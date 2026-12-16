@@ -109,5 +109,3 @@ El evento es ficticio, y los horarios del itinerario son orientativos: no son un
 - He probado el formulario de inscripción: envío vacío, datos incorrectos para ver los mensajes de error y envío correcto con el resumen final.
 - He revisado la vista móvil con las herramientas de desarrollo del navegador, incluido el menú hamburguesa.
 - He leído y repasado el código y los cambios (`git diff`) antes de cada commit.
-
-> «El alumno debe ser capaz de explicar y modificar en directo cualquier parte de su código; lo que no sepa explicar no se considerará de su autoría».
